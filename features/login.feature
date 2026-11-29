@@ -1,17 +1,22 @@
-Feature: Inicio de sesión en SauceDemo
+Feature: SauceDemo login
+
+  In order to access the store
+  As a registered customer
+  I want to log in with valid and invalid credentials
+
+  Background:
+    Given I am on the Sauce Demo login page
 
   @smoke
-  Scenario: TC-01 Inicio de sesión exitoso
-    Given que estoy en la página de login
-    When ingreso el usuario "standard_user"
-    And ingreso la contraseña "secret_sauce"
-    And presiono el botón de login
-    Then debería visualizar el catálogo de productos
+  Scenario: TC-01 Successful login
+    When I enter "standard_user" as username
+    And I enter "secret_sauce" as password
+    And I click the Login button
+    Then I should be on the inventory page
 
-  @validation
-  Scenario: TC-02 Inicio de sesión con credenciales incorrectas
-    Given que estoy en la página de login
-    When ingreso el usuario "usuario_incorrecto"
-    And ingreso la contraseña "clave_incorrecta"
-    And presiono el botón de login
-    Then debería visualizar un mensaje de error
+  @smoke
+  Scenario: TC-02 Login with invalid credentials
+    When I enter "invalid_user" as username
+    And I enter "wrong_password" as password
+    And I click the Login button
+    Then I should see the error "Epic sadface: Username and password do not match any user in this service"

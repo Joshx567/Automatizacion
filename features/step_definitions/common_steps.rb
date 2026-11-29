@@ -1,0 +1,17 @@
+Given('I am on the Sauce Demo login page') do
+  login_page.visit_page
+  expect(login_page.on_page?).to be true
+end
+
+Given('I am on the inventory page') do
+  expect(inventory_page.on_page?).to be true
+end
+
+When('I go to the cart page') do
+  inventory_page.click_cart
+  expect(cart_page.on_page?).to be true
+end
+
+Then('I should be on the inventory page') do
+  expect(inventory_page.on_page?).to be true
+end

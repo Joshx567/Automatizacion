@@ -1,0 +1,2 @@
+default: --format pretty --format html --out reports/cucumber_report.html --publish-quiet
+smoke:   --tags @smoke --format pretty --format html --out reports/smoke_report.html --publish-quiet

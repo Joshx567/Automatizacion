@@ -1,0 +1,35 @@
+name: Pruebas automatizadas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Preparar Ruby y dependencias
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler: '4.0.12'
+          bundler-cache: true
+
+      - name: Verificar escenarios, aislamiento y captura de fallos
+        run: ruby bin/verify_story --headless-only
+
+      - name: Guardar reporte y capturas
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: resultados-cucumber
+          path: evidence/refactorizacion-configuracion/
+          if-no-files-found: warn
+          retention-days: 14

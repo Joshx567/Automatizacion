@@ -1,0 +1,118 @@
+[
+  {
+    "id": "isolation-between-scenarios",
+    "uri": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation.feature",
+    "keyword": "Feature",
+    "name": "Isolation between scenarios",
+    "description": "",
+    "line": 1,
+    "elements": [
+      {
+        "id": "isolation-between-scenarios;seed-browser-state",
+        "keyword": "Scenario",
+        "name": "Seed browser state",
+        "description": "",
+        "line": 2,
+        "type": "scenario",
+        "steps": [
+          {
+            "keyword": "Given ",
+            "name": "I seed state to verify isolation",
+            "line": 3,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:3"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7242000
+            }
+          }
+        ],
+        "before": [
+          {
+            "match": {
+              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:3"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10000
+            }
+          },
+          {
+            "match": {
+              "location": "features/support/hooks.rb:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1236814000
+            }
+          }
+        ],
+        "after": [
+          {
+            "match": {
+              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 27000
+            }
+          }
+        ]
+      },
+      {
+        "id": "isolation-between-scenarios;verify-browser-state-was-cleared",
+        "keyword": "Scenario",
+        "name": "Verify browser state was cleared",
+        "description": "",
+        "line": 4,
+        "type": "scenario",
+        "steps": [
+          {
+            "keyword": "Then ",
+            "name": "the next scenario has no previous browser state",
+            "line": 5,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6315000
+            }
+          }
+        ],
+        "before": [
+          {
+            "match": {
+              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:3"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11000
+            }
+          },
+          {
+            "match": {
+              "location": "features/support/hooks.rb:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 19186000
+            }
+          }
+        ],
+        "after": [
+          {
+            "match": {
+              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 15000
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

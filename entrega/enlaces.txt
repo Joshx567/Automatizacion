@@ -1,0 +1,13 @@
+Repositorio:
+https://github.com/Joshx567/Automatizacion
+
+Board:
+https://trello.com/b/rmZaJhQK/automatizacion
+
+Historia de usuario: Refactorizacion de Configuracion (env.rb y hooks.rb)
+
+Evidencias de pruebas y capturas:
+https://github.com/Joshx567/Automatizacion/tree/main/evidence/refactorizacion-configuracion
+
+Ejecuciones automaticas:
+https://github.com/Joshx567/Automatizacion/actions

@@ -1,0 +1,45 @@
+{
+  "executed_at": "2026-11-30T13:57:39-04:00",
+  "validations": {
+    "headless": {
+      "scenarios": 7,
+      "steps": 32,
+      "screenshots": 7,
+      "status": "passed",
+      "browser": {
+        "browser": "chrome",
+        "version": "158.0.8127.37",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "headless": true
+      }
+    },
+    "visible": {
+      "scenarios": 7,
+      "steps": 32,
+      "screenshots": 7,
+      "status": "passed",
+      "browser": {
+        "browser": "chrome",
+        "version": "158.0.8127.37",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "headless": false
+      }
+    },
+    "isolation": {
+      "scenarios": 2,
+      "status": "passed",
+      "checks": [
+        "localStorage",
+        "sessionStorage",
+        "cookies",
+        "same_browser_session"
+      ]
+    },
+    "controlled_failure": {
+      "status": "passed",
+      "expected_scenario_failure": true,
+      "screenshots": 1,
+      "png_matches_html_attachment": true
+    }
+  }
+}

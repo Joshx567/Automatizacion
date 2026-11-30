@@ -1,0 +1,24 @@
+Disabling profiles...
+Feature: Failure screenshot verification
+
+  Scenario: CONTROLLED_FAILURE_Capture_validation                                       # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/controlled_failure.feature:2
+    Given I am on the Sauce Demo login page                                             # features/step_definitions/common_steps.rb:1
+    When I enter "invalid_user" as username                                             # features/step_definitions/login_steps.rb:1
+    And I enter "wrong_password" as password                                            # features/step_definitions/login_steps.rb:5
+    And I click the Login button                                                        # features/step_definitions/login_steps.rb:9
+    Then I should see the error "CONTROLLED_FAILURE_EXPECTED_FOR_SCREENSHOT_VALIDATION" # features/step_definitions/login_steps.rb:13
+
+      expected true
+           got false
+       (RSpec::Expectations::ExpectationNotMetError)
+      ./features/step_definitions/login_steps.rb:14:in 'block in <top (required)>'
+      /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/controlled_failure.feature:7:in `I should see the error "CONTROLLED_FAILURE_EXPECTED_FOR_SCREENSHOT_VALIDATION"'
+    [0;33mHTML screenshot: /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/screenshots/FAILED_CONTROLLED_FAILURE_Capture_validation_2026-11-30-13-57-54.552_1f4429b364049af83abce9b8de136028.html[0m
+    [0;33mImage screenshot: /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/screenshots/FAILED_CONTROLLED_FAILURE_Capture_validation_2026-11-30-13-57-54.552_1f4429b364049af83abce9b8de136028.png[0m
+
+Failing Scenarios:
+cucumber /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/controlled_failure.feature:2 # Scenario: CONTROLLED_FAILURE_Capture_validation
+
+1 scenario (1 failed)
+5 steps (1 failed, 4 passed)
+0m3.203s

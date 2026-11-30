@@ -3,7 +3,7 @@ require 'capybara'
 require 'capybara/dsl'
 require 'capybara/rspec/matchers'
 require 'capybara/rspec/matcher_proxies'
-require 'capybara-screenshot/cucumber'
+require 'capybara-screenshot'
 require 'selenium-webdriver'
 
 # Equivalent to capybara/cucumber, but without its After hook:
@@ -12,14 +12,24 @@ require 'selenium-webdriver'
 World(Capybara::DSL)
 World(Capybara::RSpecMatchers)
 
-Before do
-  Capybara.use_default_driver
+wait_time = Float(ENV.fetch('WAIT_TIME', '15'))
+raise ArgumentError, 'WAIT_TIME must be a positive, finite number' unless wait_time.positive? && wait_time.finite?
+
+Capybara.configure do |config|
+  config.app_host = ENV.fetch('APP_HOST', 'https://www.saucedemo.com')
+  config.save_path = File.expand_path('../../screenshots', __dir__)
+  config.default_max_wait_time = wait_time
+  config.run_server = false
+  config.default_driver = :selenium
+  config.javascript_driver = :selenium
 end
 
-Capybara.app_host = 'https://www.saucedemo.com'
-Capybara.save_path = 'screenshots'
-Capybara.default_max_wait_time = 15
-Capybara.run_server = false
+# The Cucumber integration in hooks.rb owns failure capture and report attachments.
+Capybara::Screenshot.register_filename_prefix_formatter(:cucumber) do |scenario|
+  name = scenario.name.gsub(/[^A-Za-z0-9_]/, '_')[0, 61]
+  "FAILED_#{name}"
+end
+Capybara::Screenshot.append_random = true
 
 Capybara.register_driver :selenium do |app|
   options = Selenium::WebDriver::Chrome::Options.new
@@ -40,6 +50,3 @@ Capybara.register_driver :selenium do |app|
 
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
-
-Capybara.default_driver = :selenium
-Capybara.javascript_driver = :selenium

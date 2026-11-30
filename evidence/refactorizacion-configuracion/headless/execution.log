@@ -1,0 +1,97 @@
+Disabling profiles...
+@login_required
+Feature: SauceDemo cart
+  In order to manage my selected products
+  As a logged in customer
+  I want to add products and see them in the cart
+
+  Background:                        # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/cart.feature:8
+    Given I am on the inventory page # features/step_definitions/common_steps.rb:6
+
+  @smoke
+  Scenario: TC-05 Add a product to the cart                           # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/cart.feature:12
+    When I add "Sauce Labs Backpack" to the cart                      # features/step_definitions/cart_steps.rb:1
+    Then the cart badge should show "1"                               # features/step_definitions/cart_steps.rb:5
+    And the Remove button should be visible for "Sauce Labs Backpack" # features/step_definitions/cart_steps.rb:10
+
+  @smoke
+  Scenario: TC-06 Added product appears in the cart    # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/cart.feature:18
+    When I add "Sauce Labs Backpack" to the cart       # features/step_definitions/cart_steps.rb:1
+    And I go to the cart page                          # features/step_definitions/common_steps.rb:10
+    Then the cart should contain "Sauce Labs Backpack" # features/step_definitions/cart_steps.rb:14
+
+@login_required
+Feature: SauceDemo checkout
+  In order to buy the selected products
+  As a logged in customer
+  I want to complete the checkout process
+
+  Background:                        # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/checkout.feature:8
+    Given I am on the inventory page # features/step_definitions/common_steps.rb:6
+
+  @smoke
+  Scenario: TC-07 Complete an order                                # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/checkout.feature:12
+    When I add "Sauce Labs Backpack" to the cart                   # features/step_definitions/cart_steps.rb:1
+    And I go to the cart page                                      # features/step_definitions/common_steps.rb:10
+    And I proceed to checkout                                      # features/step_definitions/checkout_steps.rb:1
+    And I complete the checkout information with:                  # features/step_definitions/checkout_steps.rb:6
+      | first_name  | Juan  |
+      | last_name   | Perez |
+      | postal_code | 00100 |
+    And I click Continue                                           # features/step_definitions/checkout_steps.rb:15
+    Then I should be on the checkout overview page                 # features/step_definitions/checkout_steps.rb:20
+    When I click Finish                                            # features/step_definitions/checkout_steps.rb:24
+    Then I should see the confirmation "Thank you for your order!" # features/step_definitions/checkout_steps.rb:29
+
+Feature: SauceDemo login
+  In order to access the store
+  As a registered customer
+  I want to log in with valid and invalid credentials
+
+  Background:                               # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:7
+    Given I am on the Sauce Demo login page # features/step_definitions/common_steps.rb:1
+
+  @smoke
+  Scenario: TC-01 Successful login           # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:11
+    When I enter "standard_user" as username # features/step_definitions/login_steps.rb:1
+    And I enter "secret_sauce" as password   # features/step_definitions/login_steps.rb:5
+    And I click the Login button             # features/step_definitions/login_steps.rb:9
+    Then I should be on the inventory page   # features/step_definitions/common_steps.rb:15
+
+  @smoke
+  Scenario: TC-02 Login with invalid credentials                                                            # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:18
+    When I enter "invalid_user" as username                                                                 # features/step_definitions/login_steps.rb:1
+    And I enter "wrong_password" as password                                                                # features/step_definitions/login_steps.rb:5
+    And I click the Login button                                                                            # features/step_definitions/login_steps.rb:9
+    Then I should see the error "Epic sadface: Username and password do not match any user in this service" # features/step_definitions/login_steps.rb:13
+
+@login_required
+Feature: SauceDemo product catalog
+  In order to choose products
+  As a logged in customer
+  I want to see the catalog and the product details
+
+  Background:                        # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/products.feature:8
+    Given I am on the inventory page # features/step_definitions/common_steps.rb:6
+
+  @smoke
+  Scenario: TC-03 Products are displayed      # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/products.feature:12
+    Then I should see the following products: # features/step_definitions/products_steps.rb:1
+      | name                              | price  |
+      | Sauce Labs Backpack               | $29.99 |
+      | Sauce Labs Bike Light             | $9.99  |
+      | Sauce Labs Bolt T-Shirt           | $15.99 |
+      | Sauce Labs Fleece Jacket          | $49.99 |
+      | Sauce Labs Onesie                 | $7.99  |
+      | Test.allTheThings() T-Shirt (Red) | $15.99 |
+
+  @smoke
+  Scenario: TC-04 Product details are displayed             # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/products.feature:23
+    When I open the details of "Sauce Labs Backpack"        # features/step_definitions/products_steps.rb:13
+    Then I should see the details of "Sauce Labs Backpack": # features/step_definitions/products_steps.rb:17
+      | name                | price  | description                                                                                                                     |
+      | Sauce Labs Backpack | $29.99 | carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. |
+
+7 scenarios (7 passed)
+32 steps (32 passed)
+0m3.981s

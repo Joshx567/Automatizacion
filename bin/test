@@ -1,0 +1,23 @@
+#!/usr/bin/env ruby
+
+require 'rbconfig'
+
+project_root = File.expand_path('..', __dir__)
+local_ruby = File.join(project_root, '.tools', 'ruby', 'bin', 'ruby')
+if File.executable?(local_ruby) && File.realpath(RbConfig.ruby) != File.realpath(local_ruby)
+  exec local_ruby, File.expand_path(__FILE__), *ARGV
+end
+
+abort 'Se requiere Ruby 3.2 o superior.' if Gem::Version.new(RUBY_VERSION) < Gem::Version.new('3.2')
+
+Dir.chdir(project_root)
+ENV['BUNDLE_GEMFILE'] = File.join(project_root, 'Gemfile')
+ENV['HEADLESS'] ||= '1'
+ENV['SE_CACHE_PATH'] ||= File.join(project_root, '.tools', 'selenium')
+
+require 'bundler/setup'
+require 'fileutils'
+
+FileUtils.mkdir_p('reports')
+arguments = ARGV.empty? ? ['-p', 'smoke'] : ARGV
+exec RbConfig.ruby, Gem.bin_path('cucumber', 'cucumber'), *arguments

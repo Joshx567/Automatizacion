@@ -1,0 +1,156 @@
+#!/usr/bin/env ruby
+
+require 'base64'
+require 'fileutils'
+require 'json'
+require 'open3'
+require 'rbconfig'
+require 'time'
+require 'tmpdir'
+
+root = File.expand_path('..', __dir__)
+output = File.join(root, 'evidence', 'refactorizacion-configuracion')
+headless_only = ARGV.delete('--headless-only')
+abort 'Uso: ruby bin/verify_story [--headless-only]' unless ARGV.empty?
+FileUtils.mkdir_p(output)
+
+def verify(condition, message)
+  raise message unless condition
+end
+
+def run_case(root, output, name, environment, paths, support = nil)
+  directory = File.join(output, name)
+  FileUtils.mkdir_p(directory)
+  command = [RbConfig.ruby, File.join(root, 'bin', 'test'), '--no-profile',
+             '--require', File.join(root, 'features')]
+  command += ['--require', support] if support
+  command += ['--format', 'pretty', '--format', 'html', '--out', File.join(directory, 'report.html'),
+              '--format', 'json', '--out', File.join(directory, 'results.json'), '--publish-quiet']
+  puts "Ejecutando #{name}..."
+  stdout, stderr, status = Open3.capture3(
+    { 'DEBUG' => nil, 'STORY_CAPTURE_DIR' => directory }.merge(environment),
+    *command, *paths, chdir: root
+  )
+  File.write(File.join(directory, 'execution.log'), (stdout + stderr).gsub(/[ \t]+$/, ''))
+  results = JSON.parse(File.read(File.join(directory, 'results.json')))
+  scenarios = results.flat_map { |feature| feature.fetch('elements', []) }
+                     .select { |element| element['type'] == 'scenario' }
+  { directory: directory, exit_code: status.exitstatus, scenarios: scenarios }
+end
+
+def verify_passed(result, expected)
+  verify(result[:exit_code] == 0, "Falló la ejecución: #{result[:directory]}; revisar execution.log")
+  verify(result[:scenarios].length == expected, "Cantidad de escenarios inesperada: #{result[:directory]}")
+  result[:scenarios].each do |scenario|
+    checks = %w[before steps after].flat_map { |key| scenario.fetch(key, []) }
+    verify(checks.all? { |check| check.dig('result', 'status') == 'passed' }, "Escenario incompleto: #{scenario['name']}")
+  end
+end
+
+summary = { executed_at: Time.now.getlocal('-04:00').iso8601, validations: {} }
+Dir.mktmpdir('calidadsoft-story-') do |temporary|
+  captures = File.join(temporary, 'capture_passed.rb')
+  File.write(captures, <<~'RUBY')
+    require 'json'
+    require 'fileutils'
+
+    After do |scenario|
+      next unless scenario.passed?
+
+      directory = ENV.fetch('STORY_CAPTURE_DIR')
+      name = scenario.name.gsub(/[^A-Za-z0-9_]/, '_')
+      path = File.join(directory, "#{name}.png")
+      page.save_screenshot(path)
+      attach(File.binread(path), 'image/png')
+      File.write(File.join(directory, 'browser.json'), JSON.pretty_generate(
+        browser: page.driver.browser.capabilities.browser_name,
+        version: page.driver.browser.capabilities.browser_version,
+        user_agent: page.evaluate_script('navigator.userAgent'),
+        headless: ENV['HEADLESS'] == '1'
+      ))
+    end
+  RUBY
+
+  modes = headless_only ? ['headless'] : %w[headless visible]
+  modes.each do |mode|
+    result = run_case(root, output, mode, { 'HEADLESS' => mode == 'headless' ? '1' : '0' },
+                      [File.join(root, 'features')], captures)
+    verify_passed(result, 7)
+    images = Dir.glob(File.join(result[:directory], 'TC_*.png'))
+    verify(images.length == 7, "Faltan capturas en #{mode}")
+    browser = JSON.parse(File.read(File.join(result[:directory], 'browser.json')))
+    verify(browser.fetch('user_agent').include?('HeadlessChrome') == (mode == 'headless'), "Modo de Chrome incorrecto: #{mode}")
+    summary[:validations][mode] = { scenarios: 7, steps: 32, screenshots: images.length, status: 'passed', browser: browser }
+    if mode == 'headless'
+      FileUtils.mkdir_p(File.join(root, 'reports'))
+      FileUtils.cp(File.join(result[:directory], 'report.html'), File.join(root, 'reports', 'smoke_report.html'))
+    end
+  end
+
+  isolation = File.join(temporary, 'isolation.feature')
+  File.write(isolation, <<~'GHERKIN')
+    Feature: Isolation between scenarios
+      Scenario: Seed browser state
+        Given I seed state to verify isolation
+      Scenario: Verify browser state was cleared
+        Then the next scenario has no previous browser state
+  GHERKIN
+  isolation_steps = File.join(temporary, 'isolation_steps.rb')
+  File.write(isolation_steps, <<~'RUBY')
+    require 'json'
+
+    Given('I seed state to verify isolation') do
+      page.execute_script("localStorage.setItem('story_isolation', 'seed'); sessionStorage.setItem('story_isolation', 'seed'); document.cookie = 'story_isolation=seed; path=/';")
+      expect(page.evaluate_script("localStorage.getItem('story_isolation')")).to eq('seed')
+      expect(page.evaluate_script("sessionStorage.getItem('story_isolation')")).to eq('seed')
+      expect(page.driver.browser.manage.cookie_named('story_isolation')[:value]).to eq('seed')
+      File.write(File.join(ENV.fetch('STORY_CAPTURE_DIR'), 'session.json'), JSON.generate(window_handle: page.driver.browser.window_handle))
+    end
+
+    Then('the next scenario has no previous browser state') do
+      previous = JSON.parse(File.read(File.join(ENV.fetch('STORY_CAPTURE_DIR'), 'session.json')))
+      expect(page.driver.browser.window_handle).to eq(previous.fetch('window_handle'))
+      expect(page.evaluate_script('localStorage.length')).to eq(0)
+      expect(page.evaluate_script('sessionStorage.length')).to eq(0)
+      expect(page.driver.browser.manage.all_cookies).to be_empty
+    end
+  RUBY
+  result = run_case(root, output, 'isolation', { 'HEADLESS' => '1' }, [isolation], isolation_steps)
+  verify_passed(result, 2)
+  summary[:validations][:isolation] = { scenarios: 2, status: 'passed', checks: %w[localStorage sessionStorage cookies same_browser_session] }
+
+  failure = File.join(temporary, 'controlled_failure.feature')
+  File.write(failure, <<~'GHERKIN')
+    Feature: Failure screenshot verification
+      Scenario: CONTROLLED_FAILURE_Capture_validation
+        Given I am on the Sauce Demo login page
+        When I enter "invalid_user" as username
+        And I enter "wrong_password" as password
+        And I click the Login button
+        Then I should see the error "CONTROLLED_FAILURE_EXPECTED_FOR_SCREENSHOT_VALIDATION"
+  GHERKIN
+  pattern = File.join(root, 'screenshots', 'FAILED_CONTROLLED_FAILURE_Capture_validation_*.png')
+  previous = Dir.glob(pattern)
+  result = run_case(root, output, 'controlled-failure', { 'HEADLESS' => '1', 'WAIT_TIME' => '2' }, [failure])
+  verify(result[:exit_code] == 1, 'El fallo controlado no devolvió el código esperado')
+  verify(result[:scenarios].length == 1, 'Cantidad inesperada de fallos controlados')
+  steps = result[:scenarios].first.fetch('steps')
+  verify(steps.count { |step| step.dig('result', 'status') == 'failed' } == 1, 'No ocurrió el fallo esperado')
+  verify(steps.last.dig('result', 'error_message').to_s.include?('expected true'), 'El escenario falló por una causa diferente de la aserción prevista')
+  verify(result[:scenarios].first.fetch('after', []).all? { |hook| hook.dig('result', 'status') == 'passed' }, 'Falló el hook de captura')
+  created = Dir.glob(pattern) - previous
+  verify(created.length == 1, "Se esperaban una captura PNG y ninguna duplicación; se generaron #{created.length}")
+  html = File.read(File.join(result[:directory], 'report.html'))
+  messages = JSON.parse(html.match(/window\.CUCUMBER_MESSAGES = (\[.*?\]);/m)[1])
+  attachments = messages.map { |message| message['attachment'] }.compact.select { |attachment| attachment['mediaType'] == 'image/png' }
+  verify(attachments.length == 1, 'El reporte no contiene exactamente una captura PNG')
+  image = File.binread(created.first)
+  verify(image.start_with?("\x89PNG\r\n\x1a\n".b), 'El archivo generado no es un PNG válido')
+  verify(Base64.strict_decode64(attachments.first.fetch('body')) == image, 'La captura adjunta al HTML no coincide con la imagen guardada')
+  FileUtils.cp(created.first, File.join(result[:directory], 'failure.png'))
+  summary[:validations][:controlled_failure] = { status: 'passed', expected_scenario_failure: true, screenshots: 1, png_matches_html_attachment: true }
+end
+
+File.write(File.join(output, 'summary.json'), JSON.pretty_generate(summary) + "\n")
+puts 'Verificación completada: escenarios, aislamiento y captura única adjunta al reporte.'
+puts "Evidencias: #{output}"

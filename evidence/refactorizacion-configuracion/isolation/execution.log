@@ -1,0 +1,12 @@
+Disabling profiles...
+Feature: Isolation between scenarios
+
+  Scenario: Seed browser state             # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation.feature:2
+    Given I seed state to verify isolation # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:3
+
+  Scenario: Verify browser state was cleared             # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation.feature:4
+    Then the next scenario has no previous browser state # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:11
+
+2 scenarios (2 passed)
+2 steps (2 passed)
+0m1.272s

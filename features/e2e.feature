@@ -21,4 +21,4 @@ Feature: SauceDemo end-to-end purchase
     And the user finishes the purchase
     Then the checkout complete page should be displayed
     And the confirmation message "Thank you for your order!" should be visible
-    And the shopping cart badge should not be displayed
+    And the shopping cart badge should not be displayed

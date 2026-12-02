@@ -13,6 +13,22 @@ class ProductPage < BasePage
     }
   end
 
+  def add_to_cart
+    find('[data-test="add-to-cart"]').click
+  end
+
+  def remove_from_cart
+    find('[data-test="remove"]').click
+  end
+
+  def has_add_button?
+    has_css?('[data-test="add-to-cart"]', visible: true)
+  end
+
+  def has_remove_button?
+    has_css?('[data-test="remove"]', visible: true)
+  end
+
   def back_to_products
     find('[data-test="back-to-products"]').click
   end

@@ -16,6 +16,17 @@ bundle exec cucumber -p smoke # only @smoke scenarios, report: reports/smoke_rep
 HEADLESS=1 bundle exec cucumber -p smoke
 ```
 
+Para preparar un clon nuevo, ejecuta `ruby bin/setup`; para comprobar una
+instalación existente, `ruby bin/setup --check`. Requiere Ruby 3.2 o superior y
+Google Chrome. La instalación local `.tools/ruby`, cuando existe, se detecta
+automáticamente; un clon nuevo utiliza el Ruby instalado en el equipo.
+
+El avance por historia, sus comandos y sus evidencias se registran en
+[`docs/sprint-hu-01-a-hu-15.md`](docs/sprint-hu-01-a-hu-15.md).
+`ruby bin/story HU-01` ejecuta los casos etiquetados de esa historia y guarda
+capturas y resúmenes en `evidence/sprint-hu-01-a-hu-15/`; los reportes completos
+se generan en `reports/stories/`.
+
 All seven test cases are tagged `@smoke` (positive and negative). Scenarios that need authentication use `@login_required`; the hook logs in with `standard_user` / `secret_sauce`.
 
 Failed scenarios produce screenshots in `screenshots/` and are embedded in the HTML report.

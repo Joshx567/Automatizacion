@@ -1,0 +1,46 @@
+#!/usr/bin/env ruby
+
+require 'fileutils'
+require 'json'
+require 'open3'
+require 'rbconfig'
+require 'time'
+
+root = File.expand_path('..', __dir__)
+identifier = ARGV.shift
+abort 'Uso: ruby bin/story HU-01 [opciones de Cucumber]' unless identifier && identifier.match?(/\AHU-\d{2}\z/)
+mode = ENV.fetch('HEADLESS', '1') == '1' ? 'headless' : 'visible'
+directory = File.join(root, 'evidence/sprint-hu-01-a-hu-15', identifier, mode)
+report_directory = File.join(root, 'reports/stories', identifier, mode)
+FileUtils.mkdir_p([directory, report_directory])
+arguments = ARGV.empty? ? ['--tags', "@hu_#{identifier.split('-').last}"] : ARGV
+command = [RbConfig.ruby, File.join(root, 'bin/test'), '--no-profile',
+           '--require', File.join(root, 'features'), '--require', File.join(root, 'verification/story_evidence.rb'),
+           '--format', 'pretty', '--format', 'json', '--out', File.join(report_directory, 'results.json'),
+           '--format', 'html', '--out', File.join(report_directory, 'report.html'), '--publish-quiet', *arguments]
+stdout, stderr, status = Open3.capture3(
+  { 'DEBUG' => nil, 'HEADLESS' => mode == 'headless' ? '1' : '0', 'STORY_EVIDENCE_DIR' => directory },
+  *command, chdir: root
+)
+puts stdout
+warn stderr unless stderr.empty?
+File.write(File.join(directory, 'execution.log'), (stdout + stderr).gsub(/[ \t]+$/, ''))
+results_path = File.join(report_directory, 'results.json')
+abort "No se generaron resultados: #{results_path}" unless File.file?(results_path)
+features = JSON.parse(File.read(results_path))
+scenarios = features.flat_map { |feature| feature.fetch('elements', []) }.select { |element| element['type'] == 'scenario' }
+summary = {
+  story: identifier, executed_at: Time.now.getlocal('-04:00').iso8601, mode: mode,
+  exit_code: status.exitstatus, scenarios: scenarios.map do |scenario|
+    {
+      name: scenario.fetch('name'), tags: scenario.fetch('tags', []).map { |tag| tag.fetch('name') },
+      steps: scenario.fetch('steps').map { |step| { keyword: step.fetch('keyword').strip, name: step.fetch('name'), status: step.dig('result', 'status') } },
+      hooks: %w[before after].flat_map { |kind| scenario.fetch(kind, []).map { |hook| { kind: kind, status: hook.dig('result', 'status') } } }
+    }
+  end
+}
+File.write(File.join(directory, 'summary.json'), JSON.pretty_generate(summary) + "\n")
+abort 'No se seleccionó ningún escenario.' if scenarios.empty?
+abort "La historia #{identifier} no aprobó; revisar #{directory}." unless status.success? &&
+  summary[:scenarios].all? { |scenario| (scenario[:steps] + scenario[:hooks]).all? { |check| check[:status] == 'passed' } }
+puts "#{identifier}: #{scenarios.length} escenarios aprobados. Evidencia: #{directory}"

@@ -1,0 +1,26 @@
+#!/usr/bin/env ruby
+
+require 'rbconfig'
+
+root = File.expand_path('..', __dir__)
+local_ruby = File.join(root, '.tools/ruby/bin/ruby')
+if File.executable?(local_ruby) && File.realpath(RbConfig.ruby) != File.realpath(local_ruby)
+  exec local_ruby, File.expand_path(__FILE__), *ARGV
+end
+abort 'Se requiere Ruby 3.2 o superior.' if Gem::Version.new(RUBY_VERSION) < Gem::Version.new('3.2')
+check_only = ARGV.delete('--check')
+abort 'Uso: ruby bin/setup [--check]' unless ARGV.empty?
+Dir.chdir(root)
+ENV['BUNDLE_GEMFILE'] = File.join(root, 'Gemfile')
+ENV['BUNDLE_PATH'] ||= File.join(root, 'vendor/bundle')
+version = File.read('Gemfile.lock').match(/BUNDLED WITH\s+(\S+)/)[1]
+unless Gem::Specification.find_all_by_name('bundler', version).any?
+  abort "Falta Bundler #{version}; ejecuta ruby bin/setup." if check_only
+  abort 'No se pudo instalar Bundler.' unless system(RbConfig.ruby, '-S', 'gem', 'install', 'bundler', '-v', version, '--no-document')
+end
+bundle = [RbConfig.ruby, '-S', 'bundle', "_#{version}_"]
+unless system(*bundle, 'check')
+  abort 'Faltan dependencias; ejecuta ruby bin/setup.' if check_only
+  abort 'No se pudieron instalar las dependencias.' unless system(*bundle, 'install')
+end
+puts 'Entorno listo. Ejecuta ruby bin/test (Chrome debe estar instalado).'

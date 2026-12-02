@@ -19,7 +19,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-11 | Catálogo y precios | Completada |
 | HU-12 | Detalle del producto | Completada |
 | HU-13 | Ordenamiento alfabético | Completada |
-| HU-14 | Ordenamiento por precio | Pendiente |
+| HU-14 | Ordenamiento por precio | Completada |
 | HU-15 | Agregar un producto al carrito | Pendiente |
 
 ## HU-01 — Instalar y ejecutar el entorno
@@ -193,3 +193,16 @@ And se conservan los mismos productos, precios y descripciones
 Validación: `ruby bin/story HU-13`. Se ejecutan dos ejemplos, comparando el
 orden completo. Preparar el orden contrario evita aprobar por el orden inicial.
 Evidencia: [`HU-13`](../evidence/sprint-hu-01-a-hu-15/HU-13/).
+
+## HU-14 — Ordenamiento por precio
+
+```gherkin
+Given un catálogo autenticado ordenado en el sentido contrario al solicitado
+When selecciono Price (low to high) o Price (high to low)
+Then los seis precios siguen el orden numérico elegido
+And se mantienen los mismos productos y sus datos
+```
+
+Validación: `ruby bin/story HU-14`. Se ejecutan dos ejemplos; los precios se
+convierten a BigDecimal para comparar números y evitar ordenar cadenas.
+Evidencia: [`HU-14`](../evidence/sprint-hu-01-a-hu-15/HU-14/).

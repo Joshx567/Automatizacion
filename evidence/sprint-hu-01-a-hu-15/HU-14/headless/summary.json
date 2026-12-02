@@ -1,0 +1,122 @@
+{
+  "story": "HU-14",
+  "executed_at": "2026-12-02T00:36:18-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-13 Customer sorts all six product prices using Price (low to high)",
+      "tags": [
+        "@smoke",
+        "@login_required",
+        "@hu_14"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog uses the sort option \"Price (high to low)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I sort the catalog using \"Price (low to high)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the product prices should be in \"ascending\" numeric order",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog should still contain the same six products",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "TC-13 Customer sorts all six product prices using Price (high to low)",
+      "tags": [
+        "@smoke",
+        "@login_required",
+        "@hu_14"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog uses the sort option \"Price (low to high)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I sort the catalog using \"Price (high to low)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the product prices should be in \"descending\" numeric order",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog should still contain the same six products",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

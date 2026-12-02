@@ -1,3 +1,5 @@
+require 'bigdecimal'
+
 When('I open the product catalog') do
   inventory_page.visit_page
 end
@@ -62,4 +64,12 @@ end
 Then('the catalog should still contain the same six products') do
   expect(inventory_page.has_product_count?(6)).to be true
   expect(inventory_page.product_details).to match_array(@catalog_before_sort)
+end
+
+Then('the product prices should be in {string} numeric order') do |direction|
+  expect(%w[ascending descending]).to include(direction)
+  expected = @catalog_before_sort.map { |product| BigDecimal(product.fetch('price').delete_prefix('$')) }.sort
+  expected.reverse! if direction == 'descending'
+  actual = inventory_page.product_details.map { |product| BigDecimal(product.fetch('price').delete_prefix('$')) }
+  expect(actual).to eq(expected)
 end

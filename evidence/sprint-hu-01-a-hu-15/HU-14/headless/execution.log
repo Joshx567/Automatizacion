@@ -1,0 +1,23 @@
+Disabling profiles...
+@smoke @login_required
+Feature: Sort the SauceDemo catalog without changing its products
+  As a customer comparing products
+  I want to sort the catalog by name or price
+  So that I can find products in the selected order
+
+  @hu_14
+  Scenario Outline: TC-13 Customer sorts all six product prices using <option> # features/sorting.feature:21
+    Given I am logged in to SauceDemo                                          # features/sorting.feature:22
+    And the catalog uses the sort option "<initial_option>"                    # features/sorting.feature:23
+    When I sort the catalog using "<option>"                                   # features/sorting.feature:24
+    Then the product prices should be in "<direction>" numeric order           # features/sorting.feature:25
+    And the catalog should still contain the same six products                 # features/sorting.feature:26
+
+    Examples:
+      | initial_option      | option              | direction  |
+      | Price (high to low) | Price (low to high) | ascending  |
+      | Price (low to high) | Price (high to low) | descending |
+
+2 scenarios (2 passed)
+10 steps (10 passed)
+0m3.025s

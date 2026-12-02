@@ -34,7 +34,9 @@ Then('I should see the details of {string}:') do |product_name, table|
   expected = table.hashes.first
   actual = product_page.details
 
-  expect(actual['name']).to eq(expected['name'])
-  expect(actual['price']).to eq(expected['price'])
-  expect(actual['description']).to eq(expected['description'])
+  expect(expected.fetch('name')).to eq(product_name)
+  expect(actual.fetch('name')).to eq(product_name)
+  expect(actual.fetch('price')).to eq(expected.fetch('price'))
+  expect(actual.fetch('description')).not_to be_empty
+  expect(actual.fetch('description')).to eq(expected.fetch('description'))
 end

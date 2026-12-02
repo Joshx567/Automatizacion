@@ -19,7 +19,7 @@ Feature: SauceDemo product catalog
       | Sauce Labs Onesie                 | $7.99  |
       | Test.allTheThings() T-Shirt (Red)  | $15.99 |
 
-  @smoke
+  @smoke @hu_12
   Scenario: TC-04 Customer opens Sauce Labs Backpack and sees its name, price and description
     Given I am logged in to SauceDemo
     When I open the details of "Sauce Labs Backpack"

@@ -17,7 +17,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-09 | Cierre de sesión | Completada |
 | HU-10 | Acceso restringido al inventario | Completada |
 | HU-11 | Catálogo y precios | Completada |
-| HU-12 | Detalle del producto | Pendiente |
+| HU-12 | Detalle del producto | Completada |
 | HU-13 | Ordenamiento alfabético | Pendiente |
 | HU-14 | Ordenamiento por precio | Pendiente |
 | HU-15 | Agregar un producto al carrito | Pendiente |
@@ -167,3 +167,16 @@ And sus nombres y precios coinciden con los seis registros esperados
 Validación: `ruby bin/story HU-11`. La comprobación espera las seis tarjetas,
 detecta nombres duplicados y exige precios monetarios con dos decimales.
 Evidencia: [`HU-11`](../evidence/sprint-hu-01-a-hu-15/HU-11/).
+
+## HU-12 — Detalle del producto
+
+```gherkin
+Given un usuario autenticado en el catálogo
+When abre Sauce Labs Backpack
+Then ve su página de detalle con ese nombre, precio $29.99 y descripción esperada
+And la descripción no está vacía
+```
+
+Validación: `ruby bin/story HU-12`. El paso comprueba también el nombre
+solicitado en el texto del escenario; ya no ignora ese parámetro.
+Evidencia: [`HU-12`](../evidence/sprint-hu-01-a-hu-15/HU-12/).

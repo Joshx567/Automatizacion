@@ -1,0 +1,18 @@
+Disabling profiles...
+@login_required
+Feature: SauceDemo product catalog
+  In order to choose products
+  As a logged in customer
+  I want to see the catalog and the product details
+
+  @smoke @hu_12
+  Scenario: TC-04 Customer opens Sauce Labs Backpack and sees its name, price and description # features/products.feature:23
+    Given I am logged in to SauceDemo                                                         # features/step_definitions/common_steps.rb:10
+    When I open the details of "Sauce Labs Backpack"                                          # features/step_definitions/products_steps.rb:27
+    Then I should see the details of "Sauce Labs Backpack":                                   # features/step_definitions/products_steps.rb:31
+      | name                | price  | description                                                                                                                     |
+      | Sauce Labs Backpack | $29.99 | carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. |
+
+1 scenario (1 passed)
+3 steps (3 passed)
+0m2.229s

@@ -1,0 +1,55 @@
+{
+  "story": "HU-12",
+  "executed_at": "2026-12-02T00:34:59-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-04 Customer opens Sauce Labs Backpack and sees its name, price and description",
+      "tags": [
+        "@login_required",
+        "@smoke",
+        "@hu_12"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I open the details of \"Sauce Labs Backpack\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should see the details of \"Sauce Labs Backpack\":",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

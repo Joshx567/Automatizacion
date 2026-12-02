@@ -1,0 +1,19 @@
+Disabling profiles...
+Feature: SauceDemo login
+  In order to access the store
+  As a registered customer
+  I want to log in with valid and invalid credentials
+
+  @smoke @hu_07
+  Scenario: TC-08 Blocked customer is rejected with the blocked-account message and cannot see products # features/login.feature:27
+    Given I am on the Sauce Demo login page                                                             # features/step_definitions/common_steps.rb:1
+    When I enter "locked_out_user" as username                                                          # features/step_definitions/login_steps.rb:1
+    And I enter "secret_sauce" as password                                                              # features/step_definitions/login_steps.rb:5
+    And I click the Login button                                                                        # features/step_definitions/login_steps.rb:9
+    Then I should see the error "Epic sadface: Sorry, this user has been locked out."                   # features/step_definitions/login_steps.rb:13
+    And I should remain on the login page                                                               # features/step_definitions/common_steps.rb:14
+    And the product catalog should not be visible                                                       # features/step_definitions/common_steps.rb:28
+
+1 scenario (1 passed)
+7 steps (7 passed)
+0m2.142s

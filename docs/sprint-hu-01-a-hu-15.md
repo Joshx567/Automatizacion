@@ -12,7 +12,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-04 | Aislar escenarios | Completada |
 | HU-05 | Inicio de sesión válido | Completada |
 | HU-06 | Credenciales incorrectas | Completada |
-| HU-07 | Usuario bloqueado | Pendiente |
+| HU-07 | Usuario bloqueado | Completada |
 | HU-08 | Campos obligatorios del login | Pendiente |
 | HU-09 | Cierre de sesión | Pendiente |
 | HU-10 | Acceso restringido al inventario | Pendiente |
@@ -103,3 +103,15 @@ And permanezco en login sin poder ver el catálogo
 Validación: `ruby bin/story HU-06`. La comparación del error evita coincidencias
 parciales que podrían ocultar un mensaje incorrecto.
 Evidencia: [`HU-06`](../evidence/sprint-hu-01-a-hu-15/HU-06/).
+
+## HU-07 — Usuario bloqueado
+
+```gherkin
+Given la página de login sin una sesión activa
+When intento acceder con locked_out_user y secret_sauce
+Then aparece exactamente el mensaje de cuenta bloqueada
+And permanezco en login sin acceso al catálogo
+```
+
+Validación: `ruby bin/story HU-07`. Reutiliza LoginPage y los pasos existentes.
+Evidencia: [`HU-07`](../evidence/sprint-hu-01-a-hu-15/HU-07/).

@@ -1,6 +1,10 @@
 require_relative 'base_page'
 
 class InventoryPage < BasePage
+  def visit_page
+    visit '/inventory.html'
+  end
+
   def on_page?
     has_current_path?('/inventory.html', url: false) && has_css?('.inventory_list')
   end
@@ -44,6 +48,10 @@ class InventoryPage < BasePage
 
   def has_cart_badge?
     has_css?('.shopping_cart_badge', visible: true)
+  end
+
+  def has_no_cart_badge?
+    has_no_css?('.shopping_cart_badge')
   end
 
   def cart_badge

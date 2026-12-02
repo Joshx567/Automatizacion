@@ -80,7 +80,8 @@ Dir.mktmpdir('calidadsoft-story-') do |temporary|
     verify(images.length == 7, "Faltan capturas en #{mode}")
     browser = JSON.parse(File.read(File.join(result[:directory], 'browser.json')))
     verify(browser.fetch('user_agent').include?('HeadlessChrome') == (mode == 'headless'), "Modo de Chrome incorrecto: #{mode}")
-    summary[:validations][mode] = { scenarios: 7, steps: 32, screenshots: images.length, status: 'passed', browser: browser }
+    step_count = result[:scenarios].sum { |scenario| scenario.fetch('steps').length }
+    summary[:validations][mode] = { scenarios: 7, steps: step_count, screenshots: images.length, status: 'passed', browser: browser }
     if mode == 'headless'
       FileUtils.mkdir_p(File.join(root, 'reports'))
       FileUtils.cp(File.join(result[:directory], 'report.html'), File.join(root, 'reports', 'smoke_report.html'))
@@ -90,29 +91,54 @@ Dir.mktmpdir('calidadsoft-story-') do |temporary|
   isolation = File.join(temporary, 'isolation.feature')
   File.write(isolation, <<~'GHERKIN')
     Feature: Isolation between scenarios
-      Scenario: Seed browser state
-        Given I seed state to verify isolation
-      Scenario: Verify browser state was cleared
-        Then the next scenario has no previous browser state
+      Scenario: Store a cookie and browser storage values to verify cleanup in the next scenario
+        Given I am on the Sauce Demo login page
+        When I store verification values in cookies and browser storage
+        Then the verification values should exist in the current browser
+
+      Scenario: Start the next scenario with empty browser storage and no cookies in the same window
+        Given the next scenario has started on the login page
+        When I inspect the browser state left by the previous scenario
+        Then no cookies or browser storage values should remain from the previous scenario
+        And I should still be using the same browser window
   GHERKIN
   isolation_steps = File.join(temporary, 'isolation_steps.rb')
   File.write(isolation_steps, <<~'RUBY')
     require 'json'
 
-    Given('I seed state to verify isolation') do
+    Given('the next scenario has started on the login page') do
+      expect(login_page.on_page?).to be true
+    end
+
+    When('I store verification values in cookies and browser storage') do
       page.execute_script("localStorage.setItem('story_isolation', 'seed'); sessionStorage.setItem('story_isolation', 'seed'); document.cookie = 'story_isolation=seed; path=/';")
+    end
+
+    Then('the verification values should exist in the current browser') do
       expect(page.evaluate_script("localStorage.getItem('story_isolation')")).to eq('seed')
       expect(page.evaluate_script("sessionStorage.getItem('story_isolation')")).to eq('seed')
       expect(page.driver.browser.manage.cookie_named('story_isolation')[:value]).to eq('seed')
       File.write(File.join(ENV.fetch('STORY_CAPTURE_DIR'), 'session.json'), JSON.generate(window_handle: page.driver.browser.window_handle))
     end
 
-    Then('the next scenario has no previous browser state') do
+    When('I inspect the browser state left by the previous scenario') do
+      @previous_browser_state = {
+        local_storage: page.evaluate_script('localStorage.length'),
+        session_storage: page.evaluate_script('sessionStorage.length'),
+        cookies: page.driver.browser.manage.all_cookies,
+        window_handle: page.driver.browser.window_handle
+      }
+    end
+
+    Then('no cookies or browser storage values should remain from the previous scenario') do
+      expect(@previous_browser_state.fetch(:local_storage)).to eq(0)
+      expect(@previous_browser_state.fetch(:session_storage)).to eq(0)
+      expect(@previous_browser_state.fetch(:cookies)).to be_empty
+    end
+
+    Then('I should still be using the same browser window') do
       previous = JSON.parse(File.read(File.join(ENV.fetch('STORY_CAPTURE_DIR'), 'session.json')))
-      expect(page.driver.browser.window_handle).to eq(previous.fetch('window_handle'))
-      expect(page.evaluate_script('localStorage.length')).to eq(0)
-      expect(page.evaluate_script('sessionStorage.length')).to eq(0)
-      expect(page.driver.browser.manage.all_cookies).to be_empty
+      expect(@previous_browser_state.fetch(:window_handle)).to eq(previous.fetch('window_handle'))
     end
   RUBY
   result = run_case(root, output, 'isolation', { 'HEADLESS' => '1' }, [isolation], isolation_steps)

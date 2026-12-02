@@ -1,12 +1,17 @@
 Disabling profiles...
 Feature: Isolation between scenarios
 
-  Scenario: Seed browser state             # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation.feature:2
-    Given I seed state to verify isolation # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:3
+  Scenario: Store a cookie and browser storage values to verify cleanup in the next scenario # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation.feature:2
+    Given I am on the Sauce Demo login page                                                  # features/step_definitions/common_steps.rb:1
+    When I store verification values in cookies and browser storage                          # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:7
+    Then the verification values should exist in the current browser                         # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:11
 
-  Scenario: Verify browser state was cleared             # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation.feature:4
-    Then the next scenario has no previous browser state # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:11
+  Scenario: Start the next scenario with empty browser storage and no cookies in the same window # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation.feature:7
+    Given the next scenario has started on the login page                                        # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:3
+    When I inspect the browser state left by the previous scenario                               # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:18
+    Then no cookies or browser storage values should remain from the previous scenario           # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:27
+    And I should still be using the same browser window                                          # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:33
 
 2 scenarios (2 passed)
-2 steps (2 passed)
-0m1.272s
+7 steps (7 passed)
+0m1.270s

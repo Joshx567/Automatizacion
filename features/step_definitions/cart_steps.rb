@@ -1,3 +1,7 @@
+Given('my cart is empty') do
+  expect(inventory_page.has_no_cart_badge?).to be true
+end
+
 When('I add {string} to the cart') do |product_name|
   inventory_page.add_product_to_cart(product_name)
 end

@@ -1,3 +1,7 @@
+When('I open the product catalog') do
+  inventory_page.visit_page
+end
+
 Then('I should see the following products:') do |table|
   expected = table.hashes.map do |row|
     { 'name' => row['name'], 'price' => row['price'] }

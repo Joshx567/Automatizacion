@@ -1,7 +1,7 @@
 [
   {
     "id": "failure-screenshot-verification",
-    "uri": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/controlled_failure.feature",
+    "uri": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/controlled_failure.feature",
     "keyword": "Feature",
     "name": "Failure screenshot verification",
     "description": "",
@@ -24,7 +24,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 25530000
+              "duration": 26189000
             }
           },
           {
@@ -36,7 +36,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 7528000
+              "duration": 7994000
             }
           },
           {
@@ -48,7 +48,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 7918000
+              "duration": 7761000
             }
           },
           {
@@ -60,7 +60,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 31778000
+              "duration": 31295000
             }
           },
           {
@@ -72,8 +72,8 @@
             },
             "result": {
               "status": "failed",
-              "error_message": "\nexpected true\n     got false\n (RSpec::Expectations::ExpectationNotMetError)\n./features/step_definitions/login_steps.rb:14:in 'block in <top (required)>'\n/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/controlled_failure.feature:7:in `I should see the error \"CONTROLLED_FAILURE_EXPECTED_FOR_SCREENSHOT_VALIDATION\"'",
-              "duration": 2017700000
+              "error_message": "\nexpected true\n     got false\n (RSpec::Expectations::ExpectationNotMetError)\n./features/step_definitions/login_steps.rb:14:in 'block in <top (required)>'\n/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/controlled_failure.feature:7:in `I should see the error \"CONTROLLED_FAILURE_EXPECTED_FOR_SCREENSHOT_VALIDATION\"'",
+              "duration": 2026037000
             }
           }
         ],
@@ -84,7 +84,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 10000
+              "duration": 9000
             }
           },
           {
@@ -93,7 +93,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 1058584000
+              "duration": 1130030000
             }
           }
         ],
@@ -110,7 +110,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 51266000
+              "duration": 43868000
             }
           }
         ]

@@ -20,6 +20,21 @@ All seven test cases are tagged `@smoke` (positive and negative). Scenarios that
 
 Failed scenarios produce screenshots in `screenshots/` and are embedded in the HTML report.
 
+## Redacción de los casos BDD
+
+Cada escenario expresa explícitamente una precondición (`Given`), las acciones
+del usuario (`When`) y los resultados observables (`Then`). `And` amplía la fase
+anterior. Los nombres describen la acción, los datos relevantes y el resultado
+esperado; los identificadores `TC-01` a `TC-07` se mantienen para relacionar los
+casos con sus reportes y capturas.
+
+Por ejemplo, `TC-06` comprueba que un usuario autenticado, con el carrito vacío,
+agrega Sauce Labs Backpack desde el catálogo, abre el carrito y encuentra ese
+producto. El checkout mantiene un único bloque de acciones seguido de sus
+resultados finales. Los dos casos temporales de aislamiento también siguen
+Given–When–Then. El inicio de sesión automático de `@login_required` prepara
+el estado declarado en los `Given`; las aserciones de esos pasos lo comprueban.
+
 ## Pruebas automáticas
 
 Con Ruby 3.2 o superior y las dependencias instaladas:

@@ -7,6 +7,15 @@ Given('I am on the inventory page') do
   expect(inventory_page.on_page?).to be true
 end
 
+Given('I am logged in to SauceDemo') do
+  expect(inventory_page.on_page?).to be true
+end
+
+Then('I should remain on the login page') do
+  expect(page).to have_current_path('/', url: false)
+  expect(login_page.on_page?).to be true
+end
+
 When('I go to the cart page') do
   inventory_page.click_cart
   expect(cart_page.on_page?).to be true

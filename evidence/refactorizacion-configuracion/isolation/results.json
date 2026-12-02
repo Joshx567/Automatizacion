@@ -1,30 +1,54 @@
 [
   {
     "id": "isolation-between-scenarios",
-    "uri": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation.feature",
+    "uri": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation.feature",
     "keyword": "Feature",
     "name": "Isolation between scenarios",
     "description": "",
     "line": 1,
     "elements": [
       {
-        "id": "isolation-between-scenarios;seed-browser-state",
+        "id": "isolation-between-scenarios;store-a-cookie-and-browser-storage-values-to-verify-cleanup-in-the-next-scenario",
         "keyword": "Scenario",
-        "name": "Seed browser state",
+        "name": "Store a cookie and browser storage values to verify cleanup in the next scenario",
         "description": "",
         "line": 2,
         "type": "scenario",
         "steps": [
           {
             "keyword": "Given ",
-            "name": "I seed state to verify isolation",
+            "name": "I am on the Sauce Demo login page",
             "line": 3,
             "match": {
-              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:3"
+              "location": "features/step_definitions/common_steps.rb:1"
             },
             "result": {
               "status": "passed",
-              "duration": 7242000
+              "duration": 32113000
+            }
+          },
+          {
+            "keyword": "When ",
+            "name": "I store verification values in cookies and browser storage",
+            "line": 4,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1863000
+            }
+          },
+          {
+            "keyword": "Then ",
+            "name": "the verification values should exist in the current browser",
+            "line": 5,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9882000
             }
           }
         ],
@@ -44,60 +68,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 1236814000
-            }
-          }
-        ],
-        "after": [
-          {
-            "match": {
-              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:7"
-            },
-            "result": {
-              "status": "passed",
-              "duration": 27000
-            }
-          }
-        ]
-      },
-      {
-        "id": "isolation-between-scenarios;verify-browser-state-was-cleared",
-        "keyword": "Scenario",
-        "name": "Verify browser state was cleared",
-        "description": "",
-        "line": 4,
-        "type": "scenario",
-        "steps": [
-          {
-            "keyword": "Then ",
-            "name": "the next scenario has no previous browser state",
-            "line": 5,
-            "match": {
-              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261130-56186-1akan42/isolation_steps.rb:11"
-            },
-            "result": {
-              "status": "passed",
-              "duration": 6315000
-            }
-          }
-        ],
-        "before": [
-          {
-            "match": {
-              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:3"
-            },
-            "result": {
-              "status": "passed",
-              "duration": 11000
-            }
-          },
-          {
-            "match": {
-              "location": "features/support/hooks.rb:7"
-            },
-            "result": {
-              "status": "passed",
-              "duration": 19186000
+              "duration": 1196129000
             }
           }
         ],
@@ -109,6 +80,95 @@
             "result": {
               "status": "passed",
               "duration": 15000
+            }
+          }
+        ]
+      },
+      {
+        "id": "isolation-between-scenarios;start-the-next-scenario-with-empty-browser-storage-and-no-cookies-in-the-same-window",
+        "keyword": "Scenario",
+        "name": "Start the next scenario with empty browser storage and no cookies in the same window",
+        "description": "",
+        "line": 7,
+        "type": "scenario",
+        "steps": [
+          {
+            "keyword": "Given ",
+            "name": "the next scenario has started on the login page",
+            "line": 8,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:3"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4378000
+            }
+          },
+          {
+            "keyword": "When ",
+            "name": "I inspect the browser state left by the previous scenario",
+            "line": 9,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5537000
+            }
+          },
+          {
+            "keyword": "Then ",
+            "name": "no cookies or browser storage values should remain from the previous scenario",
+            "line": 10,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1932000
+            }
+          },
+          {
+            "keyword": "And ",
+            "name": "I should still be using the same browser window",
+            "line": 11,
+            "match": {
+              "location": "/var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 50000
+            }
+          }
+        ],
+        "before": [
+          {
+            "match": {
+              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:3"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7000
+            }
+          },
+          {
+            "match": {
+              "location": "features/support/hooks.rb:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 15661000
+            }
+          }
+        ],
+        "after": [
+          {
+            "match": {
+              "location": "vendor/bundle/ruby/3.4.0/gems/capybara-screenshot-1.0.27/lib/capybara-screenshot/cucumber.rb:7"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9000
             }
           }
         ]

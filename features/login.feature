@@ -4,19 +4,19 @@ Feature: SauceDemo login
   As a registered customer
   I want to log in with valid and invalid credentials
 
-  Background:
-    Given I am on the Sauce Demo login page
-
   @smoke
-  Scenario: TC-01 Successful login
+  Scenario: TC-01 Registered customer signs in with valid credentials and reaches the inventory
+    Given I am on the Sauce Demo login page
     When I enter "standard_user" as username
     And I enter "secret_sauce" as password
     And I click the Login button
     Then I should be on the inventory page
 
   @smoke
-  Scenario: TC-02 Login with invalid credentials
+  Scenario: TC-02 Customer submits invalid credentials and remains on the login page with an error
+    Given I am on the Sauce Demo login page
     When I enter "invalid_user" as username
     And I enter "wrong_password" as password
     And I click the Login button
     Then I should see the error "Epic sadface: Username and password do not match any user in this service"
+    And I should remain on the login page

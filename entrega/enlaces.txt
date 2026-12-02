@@ -6,8 +6,11 @@ https://trello.com/b/rmZaJhQK/automatizacion
 
 Historia de usuario: Refactorizacion de Configuracion (env.rb y hooks.rb)
 
+Rama de trabajo:
+https://github.com/Joshx567/Automatizacion/tree/historia/refactorizacion-configuracion
+
 Evidencias de pruebas y capturas:
-https://github.com/Joshx567/Automatizacion/tree/main/evidence/refactorizacion-configuracion
+https://github.com/Joshx567/Automatizacion/tree/historia/refactorizacion-configuracion/evidence/refactorizacion-configuracion
 
 Ejecuciones automaticas:
 https://github.com/Joshx567/Automatizacion/actions

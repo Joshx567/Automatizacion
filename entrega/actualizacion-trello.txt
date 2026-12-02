@@ -1,19 +1,20 @@
 Historia: Refactorizacion de Configuracion (env.rb y hooks.rb)
 
-Implementacion y validacion tecnica completadas el 30 de noviembre de 2026.
+Implementacion y validacion tecnica actualizadas el 1 de diciembre de 2026.
 
 - env.rb centraliza dependencias, configuracion de Capybara y opciones de Chrome.
 - hooks.rb concentra preparacion, limpieza y autenticacion por @login_required.
 - Configuracion documentada: APP_HOST, WAIT_TIME y HEADLESS.
-- Chrome sin ventana: 7 escenarios y 32 pasos aprobados; 7 capturas.
-- Chrome visible: 7 escenarios y 32 pasos aprobados; 7 capturas.
+- Casos con titulos descriptivos y precondiciones, acciones y resultados explicitos siguiendo Given, When y Then, incluidos los casos temporales de aislamiento.
+- Chrome sin ventana: 7 escenarios y 37 pasos aprobados; 7 capturas.
+- Chrome visible: 7 escenarios y 37 pasos aprobados; 7 capturas.
 - Aislamiento: 2 escenarios aprobados; cookies, localStorage y sessionStorage vacios en la misma ventana del navegador.
 - Fallo controlado: una sola captura PNG, identica a la adjunta en el reporte HTML. La asercion fallida de esta comprobacion es intencional.
 - Verificador reproducible: ruby bin/verify_story.
 - Workflow de GitHub Actions preparado para validar las pruebas, el aislamiento y las capturas en cada push y pull request.
 
 Evidencias:
-https://github.com/Joshx567/Automatizacion/tree/main/evidence/refactorizacion-configuracion
+https://github.com/Joshx567/Automatizacion/tree/historia/refactorizacion-configuracion/evidence/refactorizacion-configuracion
 
 Repositorio:
 https://github.com/Joshx567/Automatizacion

@@ -9,7 +9,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-01 | Instalar y ejecutar el entorno | Completada |
 | HU-02 | Configurar URL y esperas | Completada |
 | HU-03 | Chrome visible y sin ventana | Completada |
-| HU-04 | Aislar escenarios | Pendiente |
+| HU-04 | Aislar escenarios | Completada |
 | HU-05 | Inicio de sesión válido | Pendiente |
 | HU-06 | Credenciales incorrectas | Pendiente |
 | HU-07 | Usuario bloqueado | Pendiente |
@@ -64,3 +64,17 @@ And el user agent confirma el modo real del navegador
 Validación: `ruby verification/browser_mode_check.rb` y
 `ruby bin/story HU-03 --both-modes`. Se rechazan valores ambiguos de HEADLESS.
 Evidencia: [`HU-03`](../evidence/sprint-hu-01-a-hu-15/HU-03/).
+
+## HU-04 — Aislar escenarios
+
+```gherkin
+Given un primer escenario que guarda una cookie y datos en ambos almacenamientos
+When comienza el siguiente escenario y consulta el estado del navegador
+Then cookies, localStorage y sessionStorage están vacíos
+And se conserva la misma ventana, demostrando que la limpieza ocurrió
+```
+
+Validación: `ruby bin/story HU-04`. Los dos casos de esta comprobación de
+infraestructura se ejecutan juntos y en orden. El Smoke Test permanece separado
+por `@smoke`; el verificador acepta su crecimiento sin fijar el total en siete.
+Evidencia: [`HU-04`](../evidence/sprint-hu-01-a-hu-15/HU-04/).

@@ -1,0 +1,97 @@
+{
+  "story": "HU-04",
+  "executed_at": "2026-12-02T00:29:39-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "HU-04 Store browser state so the following scenario can verify cleanup",
+      "tags": [
+        "@hu_04",
+        "@isolation"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am on the Sauce Demo login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I store isolation verification values in cookies and browser storage",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the isolation verification values should exist in the current browser",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "HU-04 Start the next scenario with clean storage and cookies in the same browser window",
+      "tags": [
+        "@hu_04",
+        "@isolation"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "the next isolated scenario has started on the login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I inspect the state left by the previous isolation scenario",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "no previous cookies or browser storage values should remain",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I should still be using the original browser window",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

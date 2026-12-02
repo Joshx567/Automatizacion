@@ -1,0 +1,21 @@
+Disabling profiles...
+@hu_04 @isolation
+Feature: Browser state isolation between scenarios
+  As an automation engineer
+  I want each scenario to start without state from the previous scenario
+  So that test results do not depend on previous activity
+
+  Scenario: HU-04 Store browser state so the following scenario can verify cleanup # features/isolation.feature:7
+    Given I am on the Sauce Demo login page                                        # features/step_definitions/common_steps.rb:1
+    When I store isolation verification values in cookies and browser storage      # features/step_definitions/isolation_steps.rb:11
+    Then the isolation verification values should exist in the current browser     # features/step_definitions/isolation_steps.rb:15
+
+  Scenario: HU-04 Start the next scenario with clean storage and cookies in the same browser window # features/isolation.feature:12
+    Given the next isolated scenario has started on the login page                                  # features/step_definitions/isolation_steps.rb:7
+    When I inspect the state left by the previous isolation scenario                                # features/step_definitions/isolation_steps.rb:22
+    Then no previous cookies or browser storage values should remain                                # features/step_definitions/isolation_steps.rb:31
+    And I should still be using the original browser window                                         # features/step_definitions/isolation_steps.rb:37
+
+2 scenarios (2 passed)
+7 steps (7 passed)
+0m2.553s

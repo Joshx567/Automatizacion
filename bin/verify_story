@@ -38,9 +38,10 @@ def run_case(root, output, name, environment, paths, support = nil)
   { directory: directory, exit_code: status.exitstatus, scenarios: scenarios }
 end
 
-def verify_passed(result, expected)
+def verify_passed(result, expected = nil)
   verify(result[:exit_code] == 0, "Falló la ejecución: #{result[:directory]}; revisar execution.log")
-  verify(result[:scenarios].length == expected, "Cantidad de escenarios inesperada: #{result[:directory]}")
+  verify(!result[:scenarios].empty?, "No se ejecutaron escenarios: #{result[:directory]}")
+  verify(result[:scenarios].length == expected, "Cantidad de escenarios inesperada: #{result[:directory]}") if expected
   result[:scenarios].each do |scenario|
     checks = %w[before steps after].flat_map { |key| scenario.fetch(key, []) }
     verify(checks.all? { |check| check.dig('result', 'status') == 'passed' }, "Escenario incompleto: #{scenario['name']}")
@@ -74,74 +75,21 @@ Dir.mktmpdir('calidadsoft-story-') do |temporary|
   modes = headless_only ? ['headless'] : %w[headless visible]
   modes.each do |mode|
     result = run_case(root, output, mode, { 'HEADLESS' => mode == 'headless' ? '1' : '0' },
-                      [File.join(root, 'features')], captures)
-    verify_passed(result, 7)
-    images = Dir.glob(File.join(result[:directory], 'TC_*.png'))
-    verify(images.length == 7, "Faltan capturas en #{mode}")
+                      ['--tags', '@smoke', File.join(root, 'features')], captures)
+    verify_passed(result)
+    images = result[:scenarios].map { |scenario| File.join(result[:directory], "#{scenario.fetch('name').gsub(/[^A-Za-z0-9_]/, '_')}.png") }
+    verify(images.uniq.length == result[:scenarios].length && images.all? { |path| File.file?(path) }, "Faltan capturas en #{mode}")
     browser = JSON.parse(File.read(File.join(result[:directory], 'browser.json')))
     verify(browser.fetch('user_agent').include?('HeadlessChrome') == (mode == 'headless'), "Modo de Chrome incorrecto: #{mode}")
     step_count = result[:scenarios].sum { |scenario| scenario.fetch('steps').length }
-    summary[:validations][mode] = { scenarios: 7, steps: step_count, screenshots: images.length, status: 'passed', browser: browser }
+    summary[:validations][mode] = { scenarios: result[:scenarios].length, steps: step_count, screenshots: images.length, status: 'passed', browser: browser }
     if mode == 'headless'
       FileUtils.mkdir_p(File.join(root, 'reports'))
       FileUtils.cp(File.join(result[:directory], 'report.html'), File.join(root, 'reports', 'smoke_report.html'))
     end
   end
 
-  isolation = File.join(temporary, 'isolation.feature')
-  File.write(isolation, <<~'GHERKIN')
-    Feature: Isolation between scenarios
-      Scenario: Store a cookie and browser storage values to verify cleanup in the next scenario
-        Given I am on the Sauce Demo login page
-        When I store verification values in cookies and browser storage
-        Then the verification values should exist in the current browser
-
-      Scenario: Start the next scenario with empty browser storage and no cookies in the same window
-        Given the next scenario has started on the login page
-        When I inspect the browser state left by the previous scenario
-        Then no cookies or browser storage values should remain from the previous scenario
-        And I should still be using the same browser window
-  GHERKIN
-  isolation_steps = File.join(temporary, 'isolation_steps.rb')
-  File.write(isolation_steps, <<~'RUBY')
-    require 'json'
-
-    Given('the next scenario has started on the login page') do
-      expect(login_page.on_page?).to be true
-    end
-
-    When('I store verification values in cookies and browser storage') do
-      page.execute_script("localStorage.setItem('story_isolation', 'seed'); sessionStorage.setItem('story_isolation', 'seed'); document.cookie = 'story_isolation=seed; path=/';")
-    end
-
-    Then('the verification values should exist in the current browser') do
-      expect(page.evaluate_script("localStorage.getItem('story_isolation')")).to eq('seed')
-      expect(page.evaluate_script("sessionStorage.getItem('story_isolation')")).to eq('seed')
-      expect(page.driver.browser.manage.cookie_named('story_isolation')[:value]).to eq('seed')
-      File.write(File.join(ENV.fetch('STORY_CAPTURE_DIR'), 'session.json'), JSON.generate(window_handle: page.driver.browser.window_handle))
-    end
-
-    When('I inspect the browser state left by the previous scenario') do
-      @previous_browser_state = {
-        local_storage: page.evaluate_script('localStorage.length'),
-        session_storage: page.evaluate_script('sessionStorage.length'),
-        cookies: page.driver.browser.manage.all_cookies,
-        window_handle: page.driver.browser.window_handle
-      }
-    end
-
-    Then('no cookies or browser storage values should remain from the previous scenario') do
-      expect(@previous_browser_state.fetch(:local_storage)).to eq(0)
-      expect(@previous_browser_state.fetch(:session_storage)).to eq(0)
-      expect(@previous_browser_state.fetch(:cookies)).to be_empty
-    end
-
-    Then('I should still be using the same browser window') do
-      previous = JSON.parse(File.read(File.join(ENV.fetch('STORY_CAPTURE_DIR'), 'session.json')))
-      expect(@previous_browser_state.fetch(:window_handle)).to eq(previous.fetch('window_handle'))
-    end
-  RUBY
-  result = run_case(root, output, 'isolation', { 'HEADLESS' => '1' }, [isolation], isolation_steps)
+  result = run_case(root, output, 'isolation', { 'HEADLESS' => '1' }, [File.join(root, 'features/isolation.feature')], captures)
   verify_passed(result, 2)
   summary[:validations][:isolation] = { scenarios: 2, status: 'passed', checks: %w[localStorage sessionStorage cookies same_browser_session] }
 

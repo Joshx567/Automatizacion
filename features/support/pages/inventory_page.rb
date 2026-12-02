@@ -9,6 +9,10 @@ class InventoryPage < BasePage
     has_current_path?('/inventory.html', url: false) && has_css?('.inventory_list')
   end
 
+  def catalog_hidden?
+    has_no_css?('.inventory_list')
+  end
+
   def find_product_item(name)
     all('.inventory_item').find do |item|
       item.has_css?('.inventory_item_name', text: name, exact_text: true)

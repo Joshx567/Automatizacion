@@ -32,7 +32,7 @@ class LoginPage < BasePage
   end
 
   def has_error_message?(expected_text)
-    has_css?('[data-test="error"]', text: expected_text)
+    has_css?('[data-test="error"]', text: expected_text, exact_text: true)
   end
 
   private

@@ -13,7 +13,7 @@ Feature: SauceDemo login
     Then I should be on the inventory page
     And the login form should no longer be visible
 
-  @smoke
+  @smoke @hu_06
   Scenario: TC-02 Customer submits invalid credentials and remains on the login page with an error
     Given I am on the Sauce Demo login page
     When I enter "invalid_user" as username
@@ -21,3 +21,4 @@ Feature: SauceDemo login
     And I click the Login button
     Then I should see the error "Epic sadface: Username and password do not match any user in this service"
     And I should remain on the login page
+    And the product catalog should not be visible

@@ -11,7 +11,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-03 | Chrome visible y sin ventana | Completada |
 | HU-04 | Aislar escenarios | Completada |
 | HU-05 | Inicio de sesión válido | Completada |
-| HU-06 | Credenciales incorrectas | Pendiente |
+| HU-06 | Credenciales incorrectas | Completada |
 | HU-07 | Usuario bloqueado | Pendiente |
 | HU-08 | Campos obligatorios del login | Pendiente |
 | HU-09 | Cierre de sesión | Pendiente |
@@ -90,3 +90,16 @@ And el formulario de login ya no está visible
 
 Validación: `ruby bin/story HU-05`.
 Evidencia: [`HU-05`](../evidence/sprint-hu-01-a-hu-15/HU-05/).
+
+## HU-06 — Credenciales incorrectas
+
+```gherkin
+Given la página de inicio de sesión
+When ingreso invalid_user y wrong_password y presiono Login
+Then el mensaje de credenciales incorrectas coincide exactamente con el esperado
+And permanezco en login sin poder ver el catálogo
+```
+
+Validación: `ruby bin/story HU-06`. La comparación del error evita coincidencias
+parciales que podrían ocultar un mensaje incorrecto.
+Evidencia: [`HU-06`](../evidence/sprint-hu-01-a-hu-15/HU-06/).

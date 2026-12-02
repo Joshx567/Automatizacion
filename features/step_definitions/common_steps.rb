@@ -24,3 +24,7 @@ end
 Then('I should be on the inventory page') do
   expect(inventory_page.on_page?).to be true
 end
+
+Then('the product catalog should not be visible') do
+  expect(inventory_page.catalog_hidden?).to be true
+end

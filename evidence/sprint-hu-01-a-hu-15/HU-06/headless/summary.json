@@ -1,0 +1,70 @@
+{
+  "story": "HU-06",
+  "executed_at": "2026-12-02T00:31:10-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-02 Customer submits invalid credentials and remains on the login page with an error",
+      "tags": [
+        "@smoke",
+        "@hu_06"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am on the Sauce Demo login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I enter \"invalid_user\" as username",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I enter \"wrong_password\" as password",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I click the Login button",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should see the error \"Epic sadface: Username and password do not match any user in this service\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I should remain on the login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the product catalog should not be visible",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

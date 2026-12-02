@@ -1,0 +1,127 @@
+{
+  "story": "HU-10",
+  "executed_at": "2026-12-02T00:33:20-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-11 Unauthenticated visitor cannot access inventory through its direct URL",
+      "tags": [
+        "@smoke",
+        "@hu_10"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am on the Sauce Demo login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I visit the protected inventory URL directly",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should remain on the login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the username and password fields should be visible",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the product catalog should not be visible",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "TC-11 Former customer cannot reopen the inventory URL after signing out",
+      "tags": [
+        "@smoke",
+        "@hu_10",
+        "@login_required"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I open the application menu",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I select Logout",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I visit the protected inventory URL directly",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should remain on the login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the username and password fields should be visible",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the product catalog should not be visible",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

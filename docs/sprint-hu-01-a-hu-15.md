@@ -15,7 +15,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-07 | Usuario bloqueado | Completada |
 | HU-08 | Campos obligatorios del login | Completada |
 | HU-09 | Cierre de sesión | Completada |
-| HU-10 | Acceso restringido al inventario | Pendiente |
+| HU-10 | Acceso restringido al inventario | Completada |
 | HU-11 | Catálogo y precios | Pendiente |
 | HU-12 | Detalle del producto | Pendiente |
 | HU-13 | Ordenamiento alfabético | Pendiente |
@@ -141,3 +141,16 @@ And el catálogo deja de estar visible
 Validación: `ruby bin/story HU-09`. Las acciones del menú están encapsuladas en
 BasePage para poder reutilizarlas desde las páginas autenticadas.
 Evidencia: [`HU-09`](../evidence/sprint-hu-01-a-hu-15/HU-09/).
+
+## HU-10 — Acceso restringido al inventario
+
+```gherkin
+Given un visitante sin autenticar o un usuario que cerró sesión
+When visita directamente /inventory.html
+Then vuelve al login con los campos de acceso visibles
+And el catálogo no queda accesible
+```
+
+Validación: `ruby bin/story HU-10`. Dos escenarios comprueban el acceso directo
+tanto antes de autenticarse como después de cerrar una sesión válida.
+Evidencia: [`HU-10`](../evidence/sprint-hu-01-a-hu-15/HU-10/).

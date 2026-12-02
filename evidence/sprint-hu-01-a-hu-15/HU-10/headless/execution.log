@@ -1,0 +1,27 @@
+Disabling profiles...
+@smoke @hu_10
+Feature: Inventory access requires an authenticated session
+  As an unauthenticated visitor
+  I want protected inventory routes to require sign-in
+  So that I cannot access the catalog without an active session
+
+  Scenario: TC-11 Unauthenticated visitor cannot access inventory through its direct URL # features/access_control.feature:7
+    Given I am on the Sauce Demo login page                                              # features/step_definitions/common_steps.rb:1
+    When I visit the protected inventory URL directly                                    # features/step_definitions/common_steps.rb:32
+    Then I should remain on the login page                                               # features/step_definitions/common_steps.rb:14
+    And the username and password fields should be visible                               # features/step_definitions/login_steps.rb:29
+    And the product catalog should not be visible                                        # features/step_definitions/common_steps.rb:28
+
+  @login_required
+  Scenario: TC-11 Former customer cannot reopen the inventory URL after signing out # features/access_control.feature:15
+    Given I am logged in to SauceDemo                                               # features/step_definitions/common_steps.rb:10
+    When I open the application menu                                                # features/step_definitions/login_steps.rb:21
+    And I select Logout                                                             # features/step_definitions/login_steps.rb:25
+    And I visit the protected inventory URL directly                                # features/step_definitions/common_steps.rb:32
+    Then I should remain on the login page                                          # features/step_definitions/common_steps.rb:14
+    And the username and password fields should be visible                          # features/step_definitions/login_steps.rb:29
+    And the product catalog should not be visible                                   # features/step_definitions/common_steps.rb:28
+
+2 scenarios (2 passed)
+12 steps (12 passed)
+0m3.145s

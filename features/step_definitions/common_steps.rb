@@ -28,3 +28,7 @@ end
 Then('the product catalog should not be visible') do
   expect(inventory_page.catalog_hidden?).to be true
 end
+
+When('I visit the protected inventory URL directly') do
+  inventory_page.visit_page
+end

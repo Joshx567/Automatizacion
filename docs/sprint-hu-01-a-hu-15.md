@@ -13,7 +13,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-05 | Inicio de sesión válido | Completada |
 | HU-06 | Credenciales incorrectas | Completada |
 | HU-07 | Usuario bloqueado | Completada |
-| HU-08 | Campos obligatorios del login | Pendiente |
+| HU-08 | Campos obligatorios del login | Completada |
 | HU-09 | Cierre de sesión | Pendiente |
 | HU-10 | Acceso restringido al inventario | Pendiente |
 | HU-11 | Catálogo y precios | Pendiente |
@@ -115,3 +115,16 @@ And permanezco en login sin acceso al catálogo
 
 Validación: `ruby bin/story HU-07`. Reutiliza LoginPage y los pasos existentes.
 Evidencia: [`HU-07`](../evidence/sprint-hu-01-a-hu-15/HU-07/).
+
+## HU-08 — Campos obligatorios del login
+
+```gherkin
+Given el formulario de inicio de sesión
+When envío el formulario dejando vacío el usuario o la contraseña
+Then aparece el mensaje exacto del campo faltante
+And permanezco fuera del inventario
+```
+
+Validación: `ruby bin/story HU-08`. Un Scenario Outline ejecuta dos ejemplos
+independientes; los títulos incluyen el campo para distinguir sus capturas.
+Evidencia: [`HU-08`](../evidence/sprint-hu-01-a-hu-15/HU-08/).

@@ -1,0 +1,24 @@
+Disabling profiles...
+Feature: SauceDemo login
+  In order to access the store
+  As a registered customer
+  I want to log in with valid and invalid credentials
+
+  @smoke @hu_08
+  Scenario Outline: TC-09 Login rejects an empty <missing_field> and keeps the customer outside the inventory # features/login.feature:37
+    Given I am on the Sauce Demo login page                                                                   # features/login.feature:38
+    When I enter "<username>" as username                                                                     # features/login.feature:39
+    And I enter "<password>" as password                                                                      # features/login.feature:40
+    And I click the Login button                                                                              # features/login.feature:41
+    Then I should see the error "<message>"                                                                   # features/login.feature:42
+    And I should remain on the login page                                                                     # features/login.feature:43
+    And the product catalog should not be visible                                                             # features/login.feature:44
+
+    Examples:
+      | missing_field | username      | password     | message                               |
+      | username      |               | secret_sauce | Epic sadface: Username is required     |
+      | password      | standard_user |              | Epic sadface: Password is required     |
+
+2 scenarios (2 passed)
+14 steps (14 passed)
+0m2.274s

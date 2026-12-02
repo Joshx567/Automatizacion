@@ -1,0 +1,132 @@
+{
+  "story": "HU-08",
+  "executed_at": "2026-12-02T00:32:01-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-09 Login rejects an empty username and keeps the customer outside the inventory",
+      "tags": [
+        "@smoke",
+        "@hu_08"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am on the Sauce Demo login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I enter \"\" as username",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I enter \"secret_sauce\" as password",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I click the Login button",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should see the error \"Epic sadface: Username is required\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I should remain on the login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the product catalog should not be visible",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "TC-09 Login rejects an empty password and keeps the customer outside the inventory",
+      "tags": [
+        "@smoke",
+        "@hu_08"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am on the Sauce Demo login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I enter \"standard_user\" as username",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I enter \"\" as password",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I click the Login button",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should see the error \"Epic sadface: Password is required\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I should remain on the login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the product catalog should not be visible",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

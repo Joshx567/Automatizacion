@@ -32,3 +32,18 @@ Feature: SauceDemo login
     Then I should see the error "Epic sadface: Sorry, this user has been locked out."
     And I should remain on the login page
     And the product catalog should not be visible
+
+  @smoke @hu_08
+  Scenario Outline: TC-09 Login rejects an empty <missing_field> and keeps the customer outside the inventory
+    Given I am on the Sauce Demo login page
+    When I enter "<username>" as username
+    And I enter "<password>" as password
+    And I click the Login button
+    Then I should see the error "<message>"
+    And I should remain on the login page
+    And the product catalog should not be visible
+
+    Examples:
+      | missing_field | username      | password     | message                               |
+      | username      |               | secret_sauce | Epic sadface: Username is required     |
+      | password      | standard_user |              | Epic sadface: Password is required     |

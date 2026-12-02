@@ -18,3 +18,11 @@ end
 Then('the cart should contain {string}') do |product_name|
   expect(cart_page.item_names).to include(product_name)
 end
+
+Then('the Add to cart button should not be visible for {string}') do |product_name|
+  expect(inventory_page.has_no_add_button_for?(product_name)).to be true
+end
+
+Then('the cart should show quantity {string} for {string}') do |quantity, product_name|
+  expect(cart_page.quantity_for(product_name)).to eq(quantity)
+end

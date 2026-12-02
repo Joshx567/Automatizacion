@@ -20,7 +20,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-12 | Detalle del producto | Completada |
 | HU-13 | Ordenamiento alfabético | Completada |
 | HU-14 | Ordenamiento por precio | Completada |
-| HU-15 | Agregar un producto al carrito | Pendiente |
+| HU-15 | Agregar un producto al carrito | Completada |
 
 ## HU-01 — Instalar y ejecutar el entorno
 
@@ -206,3 +206,32 @@ And se mantienen los mismos productos y sus datos
 Validación: `ruby bin/story HU-14`. Se ejecutan dos ejemplos; los precios se
 convierten a BigDecimal para comparar números y evitar ordenar cadenas.
 Evidencia: [`HU-14`](../evidence/sprint-hu-01-a-hu-15/HU-14/).
+
+## HU-15 — Agregar un producto al carrito
+
+```gherkin
+Given un usuario autenticado con el carrito vacío
+When agrega Sauce Labs Backpack
+Then el contador muestra uno, aparece Remove y desaparece Add to cart
+And al abrir el carrito aparece ese producto con cantidad uno
+```
+
+Validación: `ruby bin/story HU-15`. Dos escenarios verifican el estado del
+catálogo y el contenido real del carrito, reutilizando InventoryPage y CartPage.
+Evidencia: [`HU-15`](../evidence/sprint-hu-01-a-hu-15/HU-15/).
+
+## Comprobación del conjunto
+
+`ruby bin/verify_story` ejecuta el Smoke Test completo con y sin ventana,
+comprueba el aislamiento y valida la captura de un fallo intencional.
+`ruby verification/configuration_check.rb` y `ruby verification/browser_mode_check.rb`
+verifican configuración y selección de modo. Cada historia tiene un commit
+identificado con `HU-XX`; puede consultarse con `git log --oneline 9dc489f..HEAD`.
+
+Resultado de integración: **17 escenarios y 102 pasos aprobados por modo**,
+con 17 capturas en Chrome visible y 17 en Chrome sin ventana. También aprobaron
+los dos escenarios de aislamiento, la captura única del fallo intencional,
+11 comprobaciones de configuración y 7 de selección de navegador.
+Los resúmenes por historia conservan el resultado obtenido antes de su commit;
+el resumen global está en `evidence/refactorizacion-configuracion/summary.json`.
+El archivo `entrega/hu-01-a-hu-15.txt` reúne los enlaces de esta rama.

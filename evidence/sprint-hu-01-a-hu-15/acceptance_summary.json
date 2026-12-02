@@ -1,0 +1,139 @@
+{
+  "branch": "sprint/hu-01-a-hu-15",
+  "base_commit": "9dc489f",
+  "verified_at": "2026-12-02T00:38:58-04:00",
+  "stories": [
+    {
+      "story": "HU-01",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-01/headless/summary.json"
+    },
+    {
+      "story": "HU-02",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-02/headless/summary.json"
+    },
+    {
+      "story": "HU-03",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-03/headless/summary.json"
+    },
+    {
+      "story": "HU-04",
+      "status": "passed",
+      "scenarios": 2,
+      "evidence": "HU-04/headless/summary.json"
+    },
+    {
+      "story": "HU-05",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-05/headless/summary.json"
+    },
+    {
+      "story": "HU-06",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-06/headless/summary.json"
+    },
+    {
+      "story": "HU-07",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-07/headless/summary.json"
+    },
+    {
+      "story": "HU-08",
+      "status": "passed",
+      "scenarios": 2,
+      "evidence": "HU-08/headless/summary.json"
+    },
+    {
+      "story": "HU-09",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-09/headless/summary.json"
+    },
+    {
+      "story": "HU-10",
+      "status": "passed",
+      "scenarios": 2,
+      "evidence": "HU-10/headless/summary.json"
+    },
+    {
+      "story": "HU-11",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-11/headless/summary.json"
+    },
+    {
+      "story": "HU-12",
+      "status": "passed",
+      "scenarios": 1,
+      "evidence": "HU-12/headless/summary.json"
+    },
+    {
+      "story": "HU-13",
+      "status": "passed",
+      "scenarios": 2,
+      "evidence": "HU-13/headless/summary.json"
+    },
+    {
+      "story": "HU-14",
+      "status": "passed",
+      "scenarios": 2,
+      "evidence": "HU-14/headless/summary.json"
+    },
+    {
+      "story": "HU-15",
+      "status": "passed",
+      "scenarios": 2,
+      "evidence": "HU-15/headless/summary.json"
+    }
+  ],
+  "integration": {
+    "headless": {
+      "scenarios": 17,
+      "steps": 102,
+      "screenshots": 17,
+      "status": "passed",
+      "browser": {
+        "browser": "chrome",
+        "version": "158.0.8127.91",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "headless": true
+      }
+    },
+    "visible": {
+      "scenarios": 17,
+      "steps": 102,
+      "screenshots": 17,
+      "status": "passed",
+      "browser": {
+        "browser": "chrome",
+        "version": "158.0.8127.91",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "headless": false
+      }
+    },
+    "isolation": {
+      "scenarios": 2,
+      "status": "passed",
+      "checks": [
+        "localStorage",
+        "sessionStorage",
+        "cookies",
+        "same_browser_session"
+      ]
+    },
+    "controlled_failure": {
+      "status": "passed",
+      "expected_scenario_failure": true,
+      "screenshots": 1,
+      "png_matches_html_attachment": true
+    }
+  }
+}

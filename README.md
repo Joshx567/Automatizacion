@@ -27,7 +27,17 @@ El avance por historia, sus comandos y sus evidencias se registran en
 capturas y resúmenes en `evidence/sprint-hu-01-a-hu-15/`; los reportes completos
 se generan en `reports/stories/`.
 
-All seven test cases are tagged `@smoke` (positive and negative). Scenarios that need authentication use `@login_required`; the hook logs in with `standard_user` / `secret_sauce`.
+La rama `sprint/hu-01-a-hu-15` contiene un commit por historia y sus evidencias.
+La validación conjunta del Sprint aprobó 17 escenarios y 102 pasos en cada modo
+de Chrome, además del aislamiento y las comprobaciones de infraestructura.
+Los enlaces para esta entrega están en
+[`entrega/hu-01-a-hu-15.txt`](entrega/hu-01-a-hu-15.txt).
+
+Los casos funcionales del Smoke Test están etiquetados con `@smoke` (positivos
+y negativos). Las etiquetas `@hu_01` a `@hu_15` permiten ejecutar cada historia
+por separado con `ruby bin/story HU-XX`. Los escenarios que requieren sesión
+usan `@login_required`; el hook autentica con `standard_user` / `secret_sauce`.
+La comprobación de aislamiento lleva `@hu_04 @isolation` y se ejecuta como pareja.
 
 Failed scenarios produce screenshots in `screenshots/` and are embedded in the HTML report.
 
@@ -36,7 +46,7 @@ Failed scenarios produce screenshots in `screenshots/` and are embedded in the H
 Cada escenario expresa explícitamente una precondición (`Given`), las acciones
 del usuario (`When`) y los resultados observables (`Then`). `And` amplía la fase
 anterior. Los nombres describen la acción, los datos relevantes y el resultado
-esperado; los identificadores `TC-01` a `TC-07` se mantienen para relacionar los
+esperado; los identificadores `TC-XX` se mantienen para relacionar los
 casos con sus reportes y capturas.
 
 Por ejemplo, `TC-06` comprueba que un usuario autenticado, con el carrito vacío,
@@ -56,7 +66,7 @@ bundle install
 ruby bin/test
 ```
 
-`bin/test` ejecuta los siete escenarios `@smoke` en Chrome sin ventana y genera
+`bin/test` ejecuta los escenarios `@smoke` en Chrome sin ventana y genera
 `reports/smoke_report.html`. Si existe una instalación local en `.tools/ruby`,
 la utiliza automáticamente. Para ver el navegador o elegir otra ejecución:
 
@@ -79,7 +89,7 @@ ruby bin/verify_story                 # Chrome sin ventana y visible
 ruby bin/verify_story --headless-only # Verificación para GitHub Actions
 ```
 
-El verificador ejecuta los siete escenarios en cada modo y guarda una captura
+El verificador ejecuta todos los escenarios `@smoke` en cada modo y guarda una captura
 de cada escenario aprobado. También verifica que los hooks limpien cookies,
 `localStorage` y `sessionStorage` entre dos escenarios en la misma ventana.
 Por último, provoca una aserción fallida en un escenario temporal y comprueba
@@ -90,13 +100,14 @@ solo cuando confirma el comportamiento esperado.
 Las evidencias están en [`evidence/refactorizacion-configuracion/`](evidence/refactorizacion-configuracion/):
 
 - `summary.json`: resultado de todas las validaciones y versión del navegador.
-- `headless/` y `visible/`: siete capturas, reporte HTML, resultados JSON y log por modo.
+- `headless/` y `visible/`: capturas de los casos, reporte HTML, resultados JSON y log por modo.
 - `isolation/`: dos escenarios aprobados que comprueban la limpieza de estado.
 - `controlled-failure/`: captura y reporte del fallo intencional verificado.
 
 GitHub Actions ejecuta la verificación sin ventana, incluyendo el aislamiento y
-la captura de fallos. Los escenarios temporales se eliminan al terminar y no
-forman parte de las siete pruebas funcionales. El archivo de entrega con los
+la captura de fallos. El escenario temporal de fallo se elimina al terminar;
+la comprobación de aislamiento está en `features/isolation.feature` y se ejecuta
+por separado del Smoke Test. El archivo de entrega con los
 enlaces está en [`entrega/enlaces.txt`](entrega/enlaces.txt).
 
 ## Configuration
@@ -139,5 +150,5 @@ Criterios de aceptación:
 - Cada escenario comienza con cookies y almacenamiento local/de sesión limpios.
 - Los escenarios `@login_required` mantienen el inicio de sesión automático.
 - Cada fallo genera una sola captura PNG en `screenshots/`, adjunta al reporte HTML.
-- Se mantienen Chrome visible, `HEADLESS=1` y los siete escenarios existentes.
+- Se mantienen Chrome visible, `HEADLESS=1` y los escenarios funcionales existentes.
 - Las variables de configuración y los comandos de ejecución están documentados.

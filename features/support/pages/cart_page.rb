@@ -12,4 +12,13 @@ class CartPage < BasePage
   def click_checkout
     find('[data-test="checkout"]').click
   end
+
+  def quantity_for(name)
+    item = all('.cart_item', minimum: 1).find do |row|
+      row.has_css?('.inventory_item_name', text: name, exact_text: true)
+    end
+    raise "Product '#{name}' was not found in the cart" unless item
+
+    item.find('.cart_quantity').text
+  end
 end

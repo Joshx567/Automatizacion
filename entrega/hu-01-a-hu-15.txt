@@ -1,0 +1,17 @@
+Repositorio:
+https://github.com/Joshx567/Automatizacion
+
+Rama del Sprint HU-01 a HU-15:
+https://github.com/Joshx567/Automatizacion/tree/sprint/hu-01-a-hu-15
+
+Board:
+https://trello.com/b/rmZaJhQK/automatizacion
+
+Historias, criterios y comandos de validacion:
+https://github.com/Joshx567/Automatizacion/blob/sprint/hu-01-a-hu-15/docs/sprint-hu-01-a-hu-15.md
+
+Evidencias por historia:
+https://github.com/Joshx567/Automatizacion/tree/sprint/hu-01-a-hu-15/evidence/sprint-hu-01-a-hu-15
+
+Ejecuciones automaticas:
+https://github.com/Joshx567/Automatizacion/actions

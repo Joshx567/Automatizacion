@@ -1,0 +1,137 @@
+{
+  "story": "HU-15",
+  "executed_at": "2026-12-02T00:37:17-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-05 Adding Sauce Labs Backpack to an empty cart shows a count of one and a Remove button",
+      "tags": [
+        "@login_required",
+        "@smoke",
+        "@hu_15"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "my cart is empty",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I add \"Sauce Labs Backpack\" to the cart",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the cart badge should show \"1\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the Remove button should be visible for \"Sauce Labs Backpack\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the Add to cart button should not be visible for \"Sauce Labs Backpack\"",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "TC-06 Customer opens the cart and finds the Sauce Labs Backpack added from the catalog",
+      "tags": [
+        "@login_required",
+        "@smoke",
+        "@hu_15"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "my cart is empty",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I add \"Sauce Labs Backpack\" to the cart",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I go to the cart page",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the cart should contain \"Sauce Labs Backpack\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the cart should show quantity \"1\" for \"Sauce Labs Backpack\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the cart badge should show \"1\"",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

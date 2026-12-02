@@ -1,17 +1,21 @@
 Disabling profiles...
-Feature: Isolation between scenarios
+@hu_04 @isolation
+Feature: Browser state isolation between scenarios
+  As an automation engineer
+  I want each scenario to start without state from the previous scenario
+  So that test results do not depend on previous activity
 
-  Scenario: Store a cookie and browser storage values to verify cleanup in the next scenario # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation.feature:2
-    Given I am on the Sauce Demo login page                                                  # features/step_definitions/common_steps.rb:1
-    When I store verification values in cookies and browser storage                          # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:7
-    Then the verification values should exist in the current browser                         # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:11
+  Scenario: HU-04 Store browser state so the following scenario can verify cleanup # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/isolation.feature:7
+    Given I am on the Sauce Demo login page                                        # features/step_definitions/common_steps.rb:1
+    When I store isolation verification values in cookies and browser storage      # features/step_definitions/isolation_steps.rb:11
+    Then the isolation verification values should exist in the current browser     # features/step_definitions/isolation_steps.rb:15
 
-  Scenario: Start the next scenario with empty browser storage and no cookies in the same window # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation.feature:7
-    Given the next scenario has started on the login page                                        # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:3
-    When I inspect the browser state left by the previous scenario                               # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:18
-    Then no cookies or browser storage values should remain from the previous scenario           # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:27
-    And I should still be using the same browser window                                          # /var/folders/mz/6y9rfnxx19q72fq6gs_tg9zw0000gn/T/calidadsoft-story-20261201-61143-26s5q5/isolation_steps.rb:33
+  Scenario: HU-04 Start the next scenario with clean storage and cookies in the same browser window # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/isolation.feature:12
+    Given the next isolated scenario has started on the login page                                  # features/step_definitions/isolation_steps.rb:7
+    When I inspect the state left by the previous isolation scenario                                # features/step_definitions/isolation_steps.rb:22
+    Then no previous cookies or browser storage values should remain                                # features/step_definitions/isolation_steps.rb:31
+    And I should still be using the original browser window                                         # features/step_definitions/isolation_steps.rb:37
 
 2 scenarios (2 passed)
 7 steps (7 passed)
-0m1.270s
+0m1.671s

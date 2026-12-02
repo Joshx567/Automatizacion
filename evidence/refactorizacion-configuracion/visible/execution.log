@@ -1,25 +1,51 @@
 Disabling profiles...
+@smoke @hu_10
+Feature: Inventory access requires an authenticated session
+  As an unauthenticated visitor
+  I want protected inventory routes to require sign-in
+  So that I cannot access the catalog without an active session
+
+  Scenario: TC-11 Unauthenticated visitor cannot access inventory through its direct URL # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/access_control.feature:7
+    Given I am on the Sauce Demo login page                                              # features/step_definitions/common_steps.rb:1
+    When I visit the protected inventory URL directly                                    # features/step_definitions/common_steps.rb:32
+    Then I should remain on the login page                                               # features/step_definitions/common_steps.rb:14
+    And the username and password fields should be visible                               # features/step_definitions/login_steps.rb:29
+    And the product catalog should not be visible                                        # features/step_definitions/common_steps.rb:28
+
+  @login_required
+  Scenario: TC-11 Former customer cannot reopen the inventory URL after signing out # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/access_control.feature:15
+    Given I am logged in to SauceDemo                                               # features/step_definitions/common_steps.rb:10
+    When I open the application menu                                                # features/step_definitions/login_steps.rb:21
+    And I select Logout                                                             # features/step_definitions/login_steps.rb:25
+    And I visit the protected inventory URL directly                                # features/step_definitions/common_steps.rb:32
+    Then I should remain on the login page                                          # features/step_definitions/common_steps.rb:14
+    And the username and password fields should be visible                          # features/step_definitions/login_steps.rb:29
+    And the product catalog should not be visible                                   # features/step_definitions/common_steps.rb:28
+
 @login_required
 Feature: SauceDemo cart
   In order to manage my selected products
   As a logged in customer
   I want to add products and see them in the cart
 
-  @smoke
+  @smoke @hu_15
   Scenario: TC-05 Adding Sauce Labs Backpack to an empty cart shows a count of one and a Remove button # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/cart.feature:9
     Given I am logged in to SauceDemo                                                                  # features/step_definitions/common_steps.rb:10
     And my cart is empty                                                                               # features/step_definitions/cart_steps.rb:1
     When I add "Sauce Labs Backpack" to the cart                                                       # features/step_definitions/cart_steps.rb:5
     Then the cart badge should show "1"                                                                # features/step_definitions/cart_steps.rb:9
     And the Remove button should be visible for "Sauce Labs Backpack"                                  # features/step_definitions/cart_steps.rb:14
+    And the Add to cart button should not be visible for "Sauce Labs Backpack"                         # features/step_definitions/cart_steps.rb:22
 
-  @smoke
-  Scenario: TC-06 Customer opens the cart and finds the Sauce Labs Backpack added from the catalog # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/cart.feature:17
+  @smoke @hu_15
+  Scenario: TC-06 Customer opens the cart and finds the Sauce Labs Backpack added from the catalog # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/cart.feature:18
     Given I am logged in to SauceDemo                                                              # features/step_definitions/common_steps.rb:10
     And my cart is empty                                                                           # features/step_definitions/cart_steps.rb:1
     When I add "Sauce Labs Backpack" to the cart                                                   # features/step_definitions/cart_steps.rb:5
     And I go to the cart page                                                                      # features/step_definitions/common_steps.rb:19
     Then the cart should contain "Sauce Labs Backpack"                                             # features/step_definitions/cart_steps.rb:18
+    And the cart should show quantity "1" for "Sauce Labs Backpack"                                # features/step_definitions/cart_steps.rb:26
+    And the cart badge should show "1"                                                             # features/step_definitions/cart_steps.rb:9
 
 @login_required
 Feature: SauceDemo checkout
@@ -48,22 +74,63 @@ Feature: SauceDemo login
   As a registered customer
   I want to log in with valid and invalid credentials
 
-  @smoke
+  @smoke @hu_01 @hu_02 @hu_03 @hu_05
   Scenario: TC-01 Registered customer signs in with valid credentials and reaches the inventory # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:8
     Given I am on the Sauce Demo login page                                                     # features/step_definitions/common_steps.rb:1
     When I enter "standard_user" as username                                                    # features/step_definitions/login_steps.rb:1
     And I enter "secret_sauce" as password                                                      # features/step_definitions/login_steps.rb:5
     And I click the Login button                                                                # features/step_definitions/login_steps.rb:9
     Then I should be on the inventory page                                                      # features/step_definitions/common_steps.rb:24
+    And the login form should no longer be visible                                              # features/step_definitions/login_steps.rb:17
 
-  @smoke
-  Scenario: TC-02 Customer submits invalid credentials and remains on the login page with an error          # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:16
+  @smoke @hu_06
+  Scenario: TC-02 Customer submits invalid credentials and remains on the login page with an error          # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:17
     Given I am on the Sauce Demo login page                                                                 # features/step_definitions/common_steps.rb:1
     When I enter "invalid_user" as username                                                                 # features/step_definitions/login_steps.rb:1
     And I enter "wrong_password" as password                                                                # features/step_definitions/login_steps.rb:5
     And I click the Login button                                                                            # features/step_definitions/login_steps.rb:9
     Then I should see the error "Epic sadface: Username and password do not match any user in this service" # features/step_definitions/login_steps.rb:13
     And I should remain on the login page                                                                   # features/step_definitions/common_steps.rb:14
+    And the product catalog should not be visible                                                           # features/step_definitions/common_steps.rb:28
+
+  @smoke @hu_07
+  Scenario: TC-08 Blocked customer is rejected with the blocked-account message and cannot see products # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:27
+    Given I am on the Sauce Demo login page                                                             # features/step_definitions/common_steps.rb:1
+    When I enter "locked_out_user" as username                                                          # features/step_definitions/login_steps.rb:1
+    And I enter "secret_sauce" as password                                                              # features/step_definitions/login_steps.rb:5
+    And I click the Login button                                                                        # features/step_definitions/login_steps.rb:9
+    Then I should see the error "Epic sadface: Sorry, this user has been locked out."                   # features/step_definitions/login_steps.rb:13
+    And I should remain on the login page                                                               # features/step_definitions/common_steps.rb:14
+    And the product catalog should not be visible                                                       # features/step_definitions/common_steps.rb:28
+
+  @smoke @hu_08
+  Scenario Outline: TC-09 Login rejects an empty <missing_field> and keeps the customer outside the inventory # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:37
+    Given I am on the Sauce Demo login page                                                                   # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:38
+    When I enter "<username>" as username                                                                     # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:39
+    And I enter "<password>" as password                                                                      # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:40
+    And I click the Login button                                                                              # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:41
+    Then I should see the error "<message>"                                                                   # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:42
+    And I should remain on the login page                                                                     # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:43
+    And the product catalog should not be visible                                                             # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/login.feature:44
+
+    Examples:
+      | missing_field | username      | password     | message                               |
+      | username      |               | secret_sauce | Epic sadface: Username is required     |
+      | password      | standard_user |              | Epic sadface: Password is required     |
+
+@smoke @hu_09 @login_required
+Feature: Close the authenticated SauceDemo session
+  As a registered customer
+  I want to sign out from the application menu
+  So that my authenticated session ends
+
+  Scenario: TC-10 Customer signs out from the inventory and returns to the login form # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/logout.feature:7
+    Given I am logged in to SauceDemo                                                 # features/step_definitions/common_steps.rb:10
+    When I open the application menu                                                  # features/step_definitions/login_steps.rb:21
+    And I select Logout                                                               # features/step_definitions/login_steps.rb:25
+    Then I should remain on the login page                                            # features/step_definitions/common_steps.rb:14
+    And the username and password fields should be visible                            # features/step_definitions/login_steps.rb:29
+    And the product catalog should not be visible                                     # features/step_definitions/common_steps.rb:28
 
 @login_required
 Feature: SauceDemo product catalog
@@ -71,11 +138,12 @@ Feature: SauceDemo product catalog
   As a logged in customer
   I want to see the catalog and the product details
 
-  @smoke
+  @smoke @hu_11
   Scenario: TC-03 Authenticated customer opens the catalog and sees all six products with their prices # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/products.feature:9
     Given I am logged in to SauceDemo                                                                  # features/step_definitions/common_steps.rb:10
-    When I open the product catalog                                                                    # features/step_definitions/products_steps.rb:1
-    Then I should see the following products:                                                          # features/step_definitions/products_steps.rb:5
+    When I open the product catalog                                                                    # features/step_definitions/products_steps.rb:3
+    Then the catalog should contain exactly 6 different products                                       # features/step_definitions/products_steps.rb:7
+    And I should see the following products:                                                           # features/step_definitions/products_steps.rb:17
       | name                              | price  |
       | Sauce Labs Backpack               | $29.99 |
       | Sauce Labs Bike Light             | $9.99  |
@@ -84,14 +152,46 @@ Feature: SauceDemo product catalog
       | Sauce Labs Onesie                 | $7.99  |
       | Test.allTheThings() T-Shirt (Red)  | $15.99 |
 
-  @smoke
-  Scenario: TC-04 Customer opens Sauce Labs Backpack and sees its name, price and description # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/products.feature:22
+  @smoke @hu_12
+  Scenario: TC-04 Customer opens Sauce Labs Backpack and sees its name, price and description # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/products.feature:23
     Given I am logged in to SauceDemo                                                         # features/step_definitions/common_steps.rb:10
-    When I open the details of "Sauce Labs Backpack"                                          # features/step_definitions/products_steps.rb:17
-    Then I should see the details of "Sauce Labs Backpack":                                   # features/step_definitions/products_steps.rb:21
+    When I open the details of "Sauce Labs Backpack"                                          # features/step_definitions/products_steps.rb:29
+    Then I should see the details of "Sauce Labs Backpack":                                   # features/step_definitions/products_steps.rb:33
       | name                | price  | description                                                                                                                     |
       | Sauce Labs Backpack | $29.99 | carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. |
 
-7 scenarios (7 passed)
-37 steps (37 passed)
-0m3.920s
+@smoke @login_required
+Feature: Sort the SauceDemo catalog without changing its products
+  As a customer comparing products
+  I want to sort the catalog by name or price
+  So that I can find products in the selected order
+
+  @hu_13
+  Scenario Outline: TC-12 Customer sorts all six product names using <option> # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:8
+    Given I am logged in to SauceDemo                                         # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:9
+    And the catalog uses the sort option "<initial_option>"                   # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:10
+    When I sort the catalog using "<option>"                                  # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:11
+    Then the product names should be in "<direction>" alphabetical order      # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:12
+    And the catalog should still contain the same six products                # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:13
+
+    Examples:
+      | initial_option | option        | direction  |
+      | Name (Z to A)  | Name (A to Z) | ascending  |
+      | Name (A to Z)  | Name (Z to A) | descending |
+
+  @hu_14
+  Scenario Outline: TC-13 Customer sorts all six product prices using <option> # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:21
+    Given I am logged in to SauceDemo                                          # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:22
+    And the catalog uses the sort option "<initial_option>"                    # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:23
+    When I sort the catalog using "<option>"                                   # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:24
+    Then the product prices should be in "<direction>" numeric order           # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:25
+    And the catalog should still contain the same six products                 # /Users/alex_rojas/Documents/calidadsoft/calidadsoftultima/Automatizacion/features/sorting.feature:26
+
+    Examples:
+      | initial_option      | option              | direction  |
+      | Price (high to low) | Price (low to high) | ascending  |
+      | Price (low to high) | Price (high to low) | descending |
+
+17 scenarios (17 passed)
+102 steps (102 passed)
+0m8.586s

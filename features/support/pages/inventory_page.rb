@@ -51,6 +51,13 @@ class InventoryPage < BasePage
     item.has_css?('button[data-test^="remove"]', visible: true)
   end
 
+  def has_no_add_button_for?(name)
+    item = find_product_item(name)
+    return false unless item
+
+    item.has_no_css?('button[data-test^="add-to-cart"]')
+  end
+
   def open_product_details(name)
     item = find_product_item(name)
     raise "Product '#{name}' was not found in the catalog" unless item

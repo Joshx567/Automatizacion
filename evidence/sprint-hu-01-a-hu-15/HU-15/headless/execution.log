@@ -1,0 +1,29 @@
+Disabling profiles...
+@login_required
+Feature: SauceDemo cart
+  In order to manage my selected products
+  As a logged in customer
+  I want to add products and see them in the cart
+
+  @smoke @hu_15
+  Scenario: TC-05 Adding Sauce Labs Backpack to an empty cart shows a count of one and a Remove button # features/cart.feature:9
+    Given I am logged in to SauceDemo                                                                  # features/step_definitions/common_steps.rb:10
+    And my cart is empty                                                                               # features/step_definitions/cart_steps.rb:1
+    When I add "Sauce Labs Backpack" to the cart                                                       # features/step_definitions/cart_steps.rb:5
+    Then the cart badge should show "1"                                                                # features/step_definitions/cart_steps.rb:9
+    And the Remove button should be visible for "Sauce Labs Backpack"                                  # features/step_definitions/cart_steps.rb:14
+    And the Add to cart button should not be visible for "Sauce Labs Backpack"                         # features/step_definitions/cart_steps.rb:22
+
+  @smoke @hu_15
+  Scenario: TC-06 Customer opens the cart and finds the Sauce Labs Backpack added from the catalog # features/cart.feature:18
+    Given I am logged in to SauceDemo                                                              # features/step_definitions/common_steps.rb:10
+    And my cart is empty                                                                           # features/step_definitions/cart_steps.rb:1
+    When I add "Sauce Labs Backpack" to the cart                                                   # features/step_definitions/cart_steps.rb:5
+    And I go to the cart page                                                                      # features/step_definitions/common_steps.rb:19
+    Then the cart should contain "Sauce Labs Backpack"                                             # features/step_definitions/cart_steps.rb:18
+    And the cart should show quantity "1" for "Sauce Labs Backpack"                                # features/step_definitions/cart_steps.rb:26
+    And the cart badge should show "1"                                                             # features/step_definitions/cart_steps.rb:9
+
+2 scenarios (2 passed)
+13 steps (13 passed)
+0m2.524s

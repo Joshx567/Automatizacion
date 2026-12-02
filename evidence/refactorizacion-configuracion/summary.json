@@ -1,10 +1,10 @@
 {
-  "executed_at": "2026-12-01T23:59:07-04:00",
+  "executed_at": "2026-12-02T00:37:17-04:00",
   "validations": {
     "headless": {
-      "scenarios": 7,
-      "steps": 37,
-      "screenshots": 7,
+      "scenarios": 17,
+      "steps": 102,
+      "screenshots": 17,
       "status": "passed",
       "browser": {
         "browser": "chrome",
@@ -14,9 +14,9 @@
       }
     },
     "visible": {
-      "scenarios": 7,
-      "steps": 37,
-      "screenshots": 7,
+      "scenarios": 17,
+      "steps": 102,
+      "screenshots": 17,
       "status": "passed",
       "browser": {
         "browser": "chrome",

@@ -13,6 +13,10 @@ class LoginPage < BasePage
     set_input_value('user-name', username)
   end
 
+  def has_no_login_form?
+    has_no_css?('[data-test="login-button"]')
+  end
+
   def enter_password(password)
     set_input_value('password', password)
   end

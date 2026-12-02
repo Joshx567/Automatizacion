@@ -13,3 +13,7 @@ end
 Then('I should see the error {string}') do |message|
   expect(login_page.has_error_message?(message)).to be true
 end
+
+Then('the login form should no longer be visible') do
+  expect(login_page.has_no_login_form?).to be true
+end

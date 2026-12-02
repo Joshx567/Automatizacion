@@ -10,7 +10,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-02 | Configurar URL y esperas | Completada |
 | HU-03 | Chrome visible y sin ventana | Completada |
 | HU-04 | Aislar escenarios | Completada |
-| HU-05 | Inicio de sesión válido | Pendiente |
+| HU-05 | Inicio de sesión válido | Completada |
 | HU-06 | Credenciales incorrectas | Pendiente |
 | HU-07 | Usuario bloqueado | Pendiente |
 | HU-08 | Campos obligatorios del login | Pendiente |
@@ -78,3 +78,15 @@ Validación: `ruby bin/story HU-04`. Los dos casos de esta comprobación de
 infraestructura se ejecutan juntos y en orden. El Smoke Test permanece separado
 por `@smoke`; el verificador acepta su crecimiento sin fijar el total en siete.
 Evidencia: [`HU-04`](../evidence/sprint-hu-01-a-hu-15/HU-04/).
+
+## HU-05 — Inicio de sesión válido
+
+```gherkin
+Given la página de inicio de sesión
+When ingreso standard_user y secret_sauce y presiono Login
+Then veo el inventario y su catálogo
+And el formulario de login ya no está visible
+```
+
+Validación: `ruby bin/story HU-05`.
+Evidencia: [`HU-05`](../evidence/sprint-hu-01-a-hu-15/HU-05/).

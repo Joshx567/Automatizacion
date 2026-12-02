@@ -4,13 +4,14 @@ Feature: SauceDemo login
   As a registered customer
   I want to log in with valid and invalid credentials
 
-  @smoke @hu_01 @hu_02 @hu_03
+  @smoke @hu_01 @hu_02 @hu_03 @hu_05
   Scenario: TC-01 Registered customer signs in with valid credentials and reaches the inventory
     Given I am on the Sauce Demo login page
     When I enter "standard_user" as username
     And I enter "secret_sauce" as password
     And I click the Login button
     Then I should be on the inventory page
+    And the login form should no longer be visible
 
   @smoke
   Scenario: TC-02 Customer submits invalid credentials and remains on the login page with an error

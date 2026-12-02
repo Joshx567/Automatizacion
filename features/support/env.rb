@@ -40,7 +40,7 @@ Capybara.register_driver :selenium do |app|
   options.add_argument('--password-store=basic')
   options.add_argument('--disable-save-password-bubble')
   options.add_argument('--disable-features=PasswordManagerOnboarding')
-  options.add_argument('--headless=new') if ENV['HEADLESS'] == '1'
+  options.add_argument('--headless=new') if configuration.headless?
 
   # Chrome shows a native "change/save password" prompt in headed mode and can
   # pause the page until it is dismissed. Disable it for deterministic runs.

@@ -8,7 +8,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | --- | --- | --- |
 | HU-01 | Instalar y ejecutar el entorno | Completada |
 | HU-02 | Configurar URL y esperas | Completada |
-| HU-03 | Chrome visible y sin ventana | Pendiente |
+| HU-03 | Chrome visible y sin ventana | Completada |
 | HU-04 | Aislar escenarios | Pendiente |
 | HU-05 | Inicio de sesión válido | Pendiente |
 | HU-06 | Credenciales incorrectas | Pendiente |
@@ -51,3 +51,16 @@ And rechaza URLs relativas o con protocolos no HTTP y esperas inválidas
 Validación: `ruby verification/configuration_check.rb` y
 `APP_HOST=https://www.saucedemo.com WAIT_TIME=20 ruby bin/story HU-02`.
 Evidencia: [`HU-02`](../evidence/sprint-hu-01-a-hu-15/HU-02/).
+
+## HU-03 — Chrome visible y sin ventana
+
+```gherkin
+Given un escenario de acceso válido y Chrome instalado
+When ejecuto el mismo caso con HEADLESS=1 y HEADLESS=0
+Then ambos modos aprueban y generan reportes y capturas
+And el user agent confirma el modo real del navegador
+```
+
+Validación: `ruby verification/browser_mode_check.rb` y
+`ruby bin/story HU-03 --both-modes`. Se rechazan valores ambiguos de HEADLESS.
+Evidencia: [`HU-03`](../evidence/sprint-hu-01-a-hu-15/HU-03/).

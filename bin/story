@@ -9,6 +9,20 @@ require 'time'
 root = File.expand_path('..', __dir__)
 identifier = ARGV.shift
 abort 'Uso: ruby bin/story HU-01 [opciones de Cucumber]' unless identifier && identifier.match?(/\AHU-\d{2}\z/)
+if ARGV.delete('--both-modes')
+  %w[1 0].each do |mode|
+    abort "Falló HEADLESS=#{mode}" unless system({ 'HEADLESS' => mode }, RbConfig.ruby, File.expand_path(__FILE__), identifier, *ARGV)
+  end
+  base = File.join(root, 'evidence/sprint-hu-01-a-hu-15', identifier)
+  results = %w[headless visible].map { |mode| JSON.parse(File.read(File.join(base, mode, 'summary.json'))) }
+  selections = results.map { |result| result.fetch('scenarios').map { |scenario| scenario.fetch('name') }.sort }
+  abort 'Los modos ejecutaron escenarios diferentes.' unless selections.first == selections.last
+  File.write(File.join(base, 'comparison.json'), JSON.pretty_generate(
+    story: identifier, modes: %w[headless visible], same_scenarios: true, status: 'passed'
+  ) + "\n")
+  exit
+end
+abort 'HEADLESS debe ser 0 o 1.' unless %w[0 1].include?(ENV.fetch('HEADLESS', '1'))
 mode = ENV.fetch('HEADLESS', '1') == '1' ? 'headless' : 'visible'
 directory = File.join(root, 'evidence/sprint-hu-01-a-hu-15', identifier, mode)
 report_directory = File.join(root, 'reports/stories', identifier, mode)
@@ -43,4 +57,6 @@ File.write(File.join(directory, 'summary.json'), JSON.pretty_generate(summary) +
 abort 'No se seleccionó ningún escenario.' if scenarios.empty?
 abort "La historia #{identifier} no aprobó; revisar #{directory}." unless status.success? &&
   summary[:scenarios].all? { |scenario| (scenario[:steps] + scenario[:hooks]).all? { |check| check[:status] == 'passed' } }
+browser = JSON.parse(File.read(File.join(directory, 'browser.json')))
+abort 'El modo real de Chrome no coincide con HEADLESS.' unless browser.fetch('user_agent').include?('HeadlessChrome') == (mode == 'headless')
 puts "#{identifier}: #{scenarios.length} escenarios aprobados. Evidencia: #{directory}"

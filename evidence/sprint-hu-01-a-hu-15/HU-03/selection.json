@@ -1,0 +1,53 @@
+{
+  "story": "HU-03",
+  "checks": [
+    {
+      "environment": {
+      },
+      "headless": false,
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "HEADLESS": "0"
+      },
+      "headless": false,
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "HEADLESS": "1"
+      },
+      "headless": true,
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "HEADLESS": "true"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "HEADLESS": "false"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "HEADLESS": "2"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "HEADLESS": "invalid"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    }
+  ]
+}

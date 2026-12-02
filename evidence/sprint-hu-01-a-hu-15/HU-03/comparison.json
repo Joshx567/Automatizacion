@@ -1,0 +1,9 @@
+{
+  "story": "HU-03",
+  "modes": [
+    "headless",
+    "visible"
+  ],
+  "same_scenarios": true,
+  "status": "passed"
+}

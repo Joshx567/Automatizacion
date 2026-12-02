@@ -1,0 +1,17 @@
+Disabling profiles...
+Feature: SauceDemo login
+  In order to access the store
+  As a registered customer
+  I want to log in with valid and invalid credentials
+
+  @smoke @hu_01 @hu_02 @hu_03
+  Scenario: TC-01 Registered customer signs in with valid credentials and reaches the inventory # features/login.feature:8
+    Given I am on the Sauce Demo login page                                                     # features/step_definitions/common_steps.rb:1
+    When I enter "standard_user" as username                                                    # features/step_definitions/login_steps.rb:1
+    And I enter "secret_sauce" as password                                                      # features/step_definitions/login_steps.rb:5
+    And I click the Login button                                                                # features/step_definitions/login_steps.rb:9
+    Then I should be on the inventory page                                                      # features/step_definitions/common_steps.rb:24
+
+1 scenario (1 passed)
+5 steps (5 passed)
+0m2.244s

@@ -26,6 +26,7 @@ jobs:
         run: |
           ruby bin/setup --check
           ruby verification/configuration_check.rb
+          ruby verification/browser_mode_check.rb
 
       - name: Verificar escenarios, aislamiento y captura de fallos
         run: ruby bin/verify_story --headless-only

@@ -14,8 +14,15 @@ module Automation
       unless @wait_time.positive? && @wait_time.finite?
         raise ArgumentError, 'WAIT_TIME must be a positive, finite number'
       end
+      mode = environment.fetch('HEADLESS', '0')
+      raise ArgumentError, 'HEADLESS must be 0 or 1' unless %w[0 1].include?(mode)
+      @headless = mode == '1'
     rescue URI::InvalidURIError
       raise ArgumentError, 'APP_HOST must be an absolute HTTP or HTTPS URL'
+    end
+
+    def headless?
+      @headless
     end
   end
 end

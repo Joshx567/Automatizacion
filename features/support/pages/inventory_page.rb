@@ -17,6 +17,10 @@ class InventoryPage < BasePage
     has_css?('.inventory_item', count: count)
   end
 
+  def sort_products(option_label)
+    find('[data-test="product-sort-container"]').find(:option, option_label, exact: true).select_option
+  end
+
   def find_product_item(name)
     all('.inventory_item').find do |item|
       item.has_css?('.inventory_item_name', text: name, exact_text: true)

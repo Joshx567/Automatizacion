@@ -1,0 +1,122 @@
+{
+  "story": "HU-13",
+  "executed_at": "2026-12-02T00:35:44-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-12 Customer sorts all six product names using Name (A to Z)",
+      "tags": [
+        "@smoke",
+        "@login_required",
+        "@hu_13"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog uses the sort option \"Name (Z to A)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I sort the catalog using \"Name (A to Z)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the product names should be in \"ascending\" alphabetical order",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog should still contain the same six products",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "TC-12 Customer sorts all six product names using Name (Z to A)",
+      "tags": [
+        "@smoke",
+        "@login_required",
+        "@hu_13"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog uses the sort option \"Name (A to Z)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I sort the catalog using \"Name (Z to A)\"",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the product names should be in \"descending\" alphabetical order",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the catalog should still contain the same six products",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

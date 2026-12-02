@@ -40,3 +40,26 @@ Then('I should see the details of {string}:') do |product_name, table|
   expect(actual.fetch('description')).not_to be_empty
   expect(actual.fetch('description')).to eq(expected.fetch('description'))
 end
+
+Given('the catalog uses the sort option {string}') do |option|
+  inventory_page.sort_products(option)
+end
+
+When('I sort the catalog using {string}') do |option|
+  expect(inventory_page.has_product_count?(6)).to be true
+  @catalog_before_sort = inventory_page.product_details
+  inventory_page.sort_products(option)
+end
+
+Then('the product names should be in {string} alphabetical order') do |direction|
+  expect(%w[ascending descending]).to include(direction)
+  expected = @catalog_before_sort.map { |product| product.fetch('name') }.sort
+  expected.reverse! if direction == 'descending'
+  actual = inventory_page.product_details.map { |product| product.fetch('name') }
+  expect(actual).to eq(expected)
+end
+
+Then('the catalog should still contain the same six products') do
+  expect(inventory_page.has_product_count?(6)).to be true
+  expect(inventory_page.product_details).to match_array(@catalog_before_sort)
+end

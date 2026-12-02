@@ -18,7 +18,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-10 | Acceso restringido al inventario | Completada |
 | HU-11 | Catálogo y precios | Completada |
 | HU-12 | Detalle del producto | Completada |
-| HU-13 | Ordenamiento alfabético | Pendiente |
+| HU-13 | Ordenamiento alfabético | Completada |
 | HU-14 | Ordenamiento por precio | Pendiente |
 | HU-15 | Agregar un producto al carrito | Pendiente |
 
@@ -180,3 +180,16 @@ And la descripción no está vacía
 Validación: `ruby bin/story HU-12`. El paso comprueba también el nombre
 solicitado en el texto del escenario; ya no ignora ese parámetro.
 Evidencia: [`HU-12`](../evidence/sprint-hu-01-a-hu-15/HU-12/).
+
+## HU-13 — Ordenamiento alfabético
+
+```gherkin
+Given un catálogo autenticado preparado en el orden contrario al solicitado
+When selecciono Name (A to Z) o Name (Z to A)
+Then los seis nombres aparecen en el orden alfabético elegido
+And se conservan los mismos productos, precios y descripciones
+```
+
+Validación: `ruby bin/story HU-13`. Se ejecutan dos ejemplos, comparando el
+orden completo. Preparar el orden contrario evita aprobar por el orden inicial.
+Evidencia: [`HU-13`](../evidence/sprint-hu-01-a-hu-15/HU-13/).

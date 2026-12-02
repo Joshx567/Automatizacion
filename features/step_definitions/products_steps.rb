@@ -2,6 +2,16 @@ When('I open the product catalog') do
   inventory_page.visit_page
 end
 
+Then('the catalog should contain exactly {int} different products') do |count|
+  expect(inventory_page.has_product_count?(count)).to be true
+  products = inventory_page.product_details
+  expect(products.map { |product| product.fetch('name') }.uniq.length).to eq(count)
+  products.each do |product|
+    expect(product.fetch('name')).not_to be_empty
+    expect(product.fetch('price')).to match(/\A\$\d+\.\d{2}\z/)
+  end
+end
+
 Then('I should see the following products:') do |table|
   expected = table.hashes.map do |row|
     { 'name' => row['name'], 'price' => row['price'] }

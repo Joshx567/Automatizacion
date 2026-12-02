@@ -1,0 +1,60 @@
+{
+  "story": "HU-11",
+  "executed_at": "2026-12-02T00:34:13-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-03 Authenticated customer opens the catalog and sees all six products with their prices",
+      "tags": [
+        "@login_required",
+        "@smoke",
+        "@hu_11"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I open the product catalog",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "the catalog should contain exactly 6 different products",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I should see the following products:",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Disabling profiles...
+@login_required
+Feature: SauceDemo product catalog
+  In order to choose products
+  As a logged in customer
+  I want to see the catalog and the product details
+
+  @smoke @hu_11
+  Scenario: TC-03 Authenticated customer opens the catalog and sees all six products with their prices # features/products.feature:9
+    Given I am logged in to SauceDemo                                                                  # features/step_definitions/common_steps.rb:10
+    When I open the product catalog                                                                    # features/step_definitions/products_steps.rb:1
+    Then the catalog should contain exactly 6 different products                                       # features/step_definitions/products_steps.rb:5
+    And I should see the following products:                                                           # features/step_definitions/products_steps.rb:15
+      | name                              | price  |
+      | Sauce Labs Backpack               | $29.99 |
+      | Sauce Labs Bike Light             | $9.99  |
+      | Sauce Labs Bolt T-Shirt           | $15.99 |
+      | Sauce Labs Fleece Jacket          | $49.99 |
+      | Sauce Labs Onesie                 | $7.99  |
+      | Test.allTheThings() T-Shirt (Red)  | $15.99 |
+
+1 scenario (1 passed)
+4 steps (4 passed)
+0m2.558s

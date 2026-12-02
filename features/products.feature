@@ -5,11 +5,12 @@ Feature: SauceDemo product catalog
   As a logged in customer
   I want to see the catalog and the product details
 
-  @smoke
+  @smoke @hu_11
   Scenario: TC-03 Authenticated customer opens the catalog and sees all six products with their prices
     Given I am logged in to SauceDemo
     When I open the product catalog
-    Then I should see the following products:
+    Then the catalog should contain exactly 6 different products
+    And I should see the following products:
       | name                              | price  |
       | Sauce Labs Backpack               | $29.99 |
       | Sauce Labs Bike Light             | $9.99  |

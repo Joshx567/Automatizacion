@@ -16,7 +16,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-08 | Campos obligatorios del login | Completada |
 | HU-09 | Cierre de sesión | Completada |
 | HU-10 | Acceso restringido al inventario | Completada |
-| HU-11 | Catálogo y precios | Pendiente |
+| HU-11 | Catálogo y precios | Completada |
 | HU-12 | Detalle del producto | Pendiente |
 | HU-13 | Ordenamiento alfabético | Pendiente |
 | HU-14 | Ordenamiento por precio | Pendiente |
@@ -154,3 +154,16 @@ And el catálogo no queda accesible
 Validación: `ruby bin/story HU-10`. Dos escenarios comprueban el acceso directo
 tanto antes de autenticarse como después de cerrar una sesión válida.
 Evidencia: [`HU-10`](../evidence/sprint-hu-01-a-hu-15/HU-10/).
+
+## HU-11 — Catálogo y precios
+
+```gherkin
+Given un usuario autenticado
+When abre el catálogo
+Then aparecen exactamente seis productos diferentes
+And sus nombres y precios coinciden con los seis registros esperados
+```
+
+Validación: `ruby bin/story HU-11`. La comprobación espera las seis tarjetas,
+detecta nombres duplicados y exige precios monetarios con dos decimales.
+Evidencia: [`HU-11`](../evidence/sprint-hu-01-a-hu-15/HU-11/).

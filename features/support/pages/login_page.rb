@@ -17,6 +17,11 @@ class LoginPage < BasePage
     has_no_css?('[data-test="login-button"]')
   end
 
+  def credentials_fields_visible?
+    has_css?('[data-test="username"]', visible: true) &&
+      has_css?('[data-test="password"]', visible: true)
+  end
+
   def enter_password(password)
     set_input_value('password', password)
   end

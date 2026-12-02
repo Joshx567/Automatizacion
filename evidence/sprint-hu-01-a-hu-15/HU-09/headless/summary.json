@@ -1,0 +1,70 @@
+{
+  "story": "HU-09",
+  "executed_at": "2026-12-02T00:32:38-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-10 Customer signs out from the inventory and returns to the login form",
+      "tags": [
+        "@smoke",
+        "@hu_09",
+        "@login_required"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am logged in to SauceDemo",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I open the application menu",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I select Logout",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should remain on the login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the username and password fields should be visible",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "the product catalog should not be visible",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

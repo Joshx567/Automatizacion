@@ -17,3 +17,15 @@ end
 Then('the login form should no longer be visible') do
   expect(login_page.has_no_login_form?).to be true
 end
+
+When('I open the application menu') do
+  inventory_page.open_menu
+end
+
+When('I select Logout') do
+  inventory_page.logout
+end
+
+Then('the username and password fields should be visible') do
+  expect(login_page.credentials_fields_visible?).to be true
+end

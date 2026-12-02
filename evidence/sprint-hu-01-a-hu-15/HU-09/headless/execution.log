@@ -1,0 +1,18 @@
+Disabling profiles...
+@smoke @hu_09 @login_required
+Feature: Close the authenticated SauceDemo session
+  As a registered customer
+  I want to sign out from the application menu
+  So that my authenticated session ends
+
+  Scenario: TC-10 Customer signs out from the inventory and returns to the login form # features/logout.feature:7
+    Given I am logged in to SauceDemo                                                 # features/step_definitions/common_steps.rb:10
+    When I open the application menu                                                  # features/step_definitions/login_steps.rb:21
+    And I select Logout                                                               # features/step_definitions/login_steps.rb:25
+    Then I should remain on the login page                                            # features/step_definitions/common_steps.rb:14
+    And the username and password fields should be visible                            # features/step_definitions/login_steps.rb:29
+    And the product catalog should not be visible                                     # features/step_definitions/common_steps.rb:28
+
+1 scenario (1 passed)
+6 steps (6 passed)
+0m2.261s

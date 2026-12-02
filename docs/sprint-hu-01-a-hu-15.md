@@ -14,7 +14,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | HU-06 | Credenciales incorrectas | Completada |
 | HU-07 | Usuario bloqueado | Completada |
 | HU-08 | Campos obligatorios del login | Completada |
-| HU-09 | Cierre de sesión | Pendiente |
+| HU-09 | Cierre de sesión | Completada |
 | HU-10 | Acceso restringido al inventario | Pendiente |
 | HU-11 | Catálogo y precios | Pendiente |
 | HU-12 | Detalle del producto | Pendiente |
@@ -128,3 +128,16 @@ And permanezco fuera del inventario
 Validación: `ruby bin/story HU-08`. Un Scenario Outline ejecuta dos ejemplos
 independientes; los títulos incluyen el campo para distinguir sus capturas.
 Evidencia: [`HU-08`](../evidence/sprint-hu-01-a-hu-15/HU-08/).
+
+## HU-09 — Cierre de sesión
+
+```gherkin
+Given un usuario autenticado en el inventario
+When abre el menú y selecciona Logout
+Then vuelve a la URL de login con los campos de usuario y contraseña visibles
+And el catálogo deja de estar visible
+```
+
+Validación: `ruby bin/story HU-09`. Las acciones del menú están encapsuladas en
+BasePage para poder reutilizarlas desde las páginas autenticadas.
+Evidencia: [`HU-09`](../evidence/sprint-hu-01-a-hu-15/HU-09/).

@@ -1,0 +1,61 @@
+{
+  "story": "HU-02",
+  "executed_at": "2026-12-02T00:27:21-04:00",
+  "mode": "headless",
+  "exit_code": 0,
+  "scenarios": [
+    {
+      "name": "TC-01 Registered customer signs in with valid credentials and reaches the inventory",
+      "tags": [
+        "@smoke",
+        "@hu_01",
+        "@hu_02"
+      ],
+      "steps": [
+        {
+          "keyword": "Given",
+          "name": "I am on the Sauce Demo login page",
+          "status": "passed"
+        },
+        {
+          "keyword": "When",
+          "name": "I enter \"standard_user\" as username",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I enter \"secret_sauce\" as password",
+          "status": "passed"
+        },
+        {
+          "keyword": "And",
+          "name": "I click the Login button",
+          "status": "passed"
+        },
+        {
+          "keyword": "Then",
+          "name": "I should be on the inventory page",
+          "status": "passed"
+        }
+      ],
+      "hooks": [
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "before",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        },
+        {
+          "kind": "after",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ ya tenían funcionalidad incorporan comprobaciones y trazabilidad adicionales.
 | Historia | Alcance | Estado |
 | --- | --- | --- |
 | HU-01 | Instalar y ejecutar el entorno | Completada |
-| HU-02 | Configurar URL y esperas | Pendiente |
+| HU-02 | Configurar URL y esperas | Completada |
 | HU-03 | Chrome visible y sin ventana | Pendiente |
 | HU-04 | Aislar escenarios | Pendiente |
 | HU-05 | Inicio de sesión válido | Pendiente |
@@ -38,3 +38,16 @@ And se generan un reporte HTML, un resumen JSON y una captura
 instala las que falten. `--check` comprueba el entorno sin instalar paquetes.
 `bin/story` rechaza selecciones vacías o pasos/hooks que no hayan aprobado.
 Evidencia: [`HU-01`](../evidence/sprint-hu-01-a-hu-15/HU-01/).
+
+## HU-02 — Configurar URL y esperas
+
+```gherkin
+Given APP_HOST=https://www.saucedemo.com y WAIT_TIME=20
+When se inicializa el framework y ejecuto el login de comprobación
+Then Capybara usa esa URL y una espera máxima de 20 segundos
+And rechaza URLs relativas o con protocolos no HTTP y esperas inválidas
+```
+
+Validación: `ruby verification/configuration_check.rb` y
+`APP_HOST=https://www.saucedemo.com WAIT_TIME=20 ruby bin/story HU-02`.
+Evidencia: [`HU-02`](../evidence/sprint-hu-01-a-hu-15/HU-02/).

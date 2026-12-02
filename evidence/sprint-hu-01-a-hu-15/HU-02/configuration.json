@@ -1,0 +1,84 @@
+{
+  "story": "HU-02",
+  "executed_at": "2026-12-02T00:27:17-04:00",
+  "checks": [
+    {
+      "environment": {
+      },
+      "expected": "accepted",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "APP_HOST": "https://www.saucedemo.com",
+        "WAIT_TIME": "20"
+      },
+      "expected": "accepted",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "APP_HOST": "http://localhost:3000",
+        "WAIT_TIME": "0.5"
+      },
+      "expected": "accepted",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "WAIT_TIME": "0"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "WAIT_TIME": "-1"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "WAIT_TIME": "invalid"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "WAIT_TIME": "Infinity"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "WAIT_TIME": "NaN"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "APP_HOST": "/inventory.html"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "APP_HOST": "ftp://example.test"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    },
+    {
+      "environment": {
+        "APP_HOST": "file:///tmp/test"
+      },
+      "expected": "rejected",
+      "status": "passed"
+    }
+  ]
+}

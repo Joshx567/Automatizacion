@@ -14,6 +14,7 @@ After do |scenario|
     browser: page.driver.browser.capabilities.browser_name,
     version: page.driver.browser.capabilities.browser_version,
     user_agent: page.evaluate_script('navigator.userAgent'),
-    headless: ENV['HEADLESS'] == '1'
+    headless: ENV['HEADLESS'] == '1',
+    app_host: Capybara.app_host, wait_time: Capybara.default_max_wait_time
   ) + "\n")
 end

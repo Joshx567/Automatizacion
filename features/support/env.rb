@@ -5,6 +5,7 @@ require 'capybara/rspec/matchers'
 require 'capybara/rspec/matcher_proxies'
 require 'capybara-screenshot'
 require 'selenium-webdriver'
+require_relative 'configuration'
 
 # Equivalent to capybara/cucumber, but without its After hook:
 # Capybara 3.40 reset_sessions! uses CDP origin '*', which Chrome 158 rejects.
@@ -12,13 +13,12 @@ require 'selenium-webdriver'
 World(Capybara::DSL)
 World(Capybara::RSpecMatchers)
 
-wait_time = Float(ENV.fetch('WAIT_TIME', '15'))
-raise ArgumentError, 'WAIT_TIME must be a positive, finite number' unless wait_time.positive? && wait_time.finite?
+configuration = Automation::Configuration.new
 
 Capybara.configure do |config|
-  config.app_host = ENV.fetch('APP_HOST', 'https://www.saucedemo.com')
+  config.app_host = configuration.app_host
   config.save_path = File.expand_path('../../screenshots', __dir__)
-  config.default_max_wait_time = wait_time
+  config.default_max_wait_time = configuration.wait_time
   config.run_server = false
   config.default_driver = :selenium
   config.javascript_driver = :selenium

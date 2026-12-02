@@ -4,7 +4,7 @@ Feature: SauceDemo login
   As a registered customer
   I want to log in with valid and invalid credentials
 
-  @smoke @hu_01
+  @smoke @hu_01 @hu_02
   Scenario: TC-01 Registered customer signs in with valid credentials and reaches the inventory
     Given I am on the Sauce Demo login page
     When I enter "standard_user" as username
